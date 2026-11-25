@@ -1,0 +1,66 @@
+specVersion: "1"
+id: lax-131068
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "Splitting necklaces with a Tucker lemma"
+authors:
+  - name: Laurent Viennot
+    github: lviennot
+bibEntries:
+  - |
+    @article{Alon1987,
+      author  = {Noga Alon},
+      title   = {Splitting necklaces},
+      journal = {Advances in Mathematics},
+      volume  = {63},
+      number  = {3},
+      pages   = {247--253},
+      year    = {1987},
+      doi     = {10.1016/0001-8708(87)90055-7}
+    }
+  - |
+    @article{Meunier2014,
+      author  = {Fr{\'e}d{\'e}ric Meunier},
+      title   = {Simplotopal maps and necklace splitting},
+      journal = {Discrete Mathematics},
+      volume  = {323},
+      pages   = {14--26},
+      year    = {2014}
+    }
+  - |
+    @article{AlonWest1986,
+      author  = {Noga Alon and Douglas B. West},
+      title   = {The {Borsuk--Ulam} theorem and bisection of necklaces},
+      journal = {Proceedings of the American Mathematical Society},
+      volume  = {98},
+      number  = {4},
+      pages   = {623--628},
+      year    = {1986}
+    }
+  - |
+    @article{GoldbergWest1985,
+      author  = {Charles H. Goldberg and Douglas B. West},
+      title   = {Bisection of circle colorings},
+      journal = {SIAM Journal on Algebraic and Discrete Methods},
+      volume  = {6},
+      pages   = {93--106},
+      year    = {1985}
+    }
+  - |
+    @article{HSSZ2009,
+      author  = {Bernhard Hanke and Raman Sanyal and Carsten Schultz and G{\"u}nter M. Ziegler},
+      title   = {Combinatorial {Stokes} formulas via minimal resolutions},
+      journal = {Journal of Combinatorial Theory, Series A},
+      volume  = {116},
+      pages   = {404--420},
+      year    = {2009}
+    }
+  - |
+    @article{Ziegler2002,
+      author  = {G{\"u}nter M. Ziegler},
+      title   = {Generalized {Kneser} coloring theorems with combinatorial proofs},
+      journal = {Inventiones Mathematicae},
+      volume  = {147},
+      pages   = {671--691},
+      year    = {2002}
+    }
