@@ -195,12 +195,22 @@ The integer $p$ need not be prime. Theorem~\ref{thm:tucker} is a
 combinatorial form, for the complex $K$, of Dold's theorem~\cite{Dol83}
 (see also~\cite[Theorem~6.2.6]{Mat03}): there is no equivariant map from an
 $(M-1)$-connected space to a space of dimension at most $M-1$ on which $\Zp$
-acts freely. Indeed, suppose that $m(f) = m(c)$ or $\rho(f) < \rho(c)$ for
-every cell $c$ of $K$ with at most $M+1$ factors and every face $f$ of $c$.
-Then two comparable cells with the same value of $\rho$ have the same value
-of $m$, so that $c \mapsto (m(c), \rho(c))$ is an equivariant simplicial map
-from the barycentric subdivision of these cells, of dimension $M$, to the
-join of $M$ copies of $\Zp$ indexed by $\rho$, of dimension $M-1$. Dold's
+acts freely. A \emph{face} of a cell $c$ is a cell obtained from $c$ by
+taking facets zero or more times. The \emph{barycentric subdivision} of
+the cells of $K$ with at most $M+1$ factors is the simplicial complex whose
+vertices are these cells and whose simplices are the chains
+$c_0, c_1, \dots, c_j$ of distinct cells, each a face of the previous one;
+its dimension is $M$. The \emph{join} of $M$ copies of $\Zp$ is the
+simplicial complex whose vertices are the pairs $(x, j)$ with $x \in \Zp$
+and $0 \le j < M$, and whose simplices are the sets of vertices with
+distinct second components; its dimension is $M - 1$. In both complexes,
+$\Zp$ acts freely on the vertices, by the action on the cells and by
+$a \cdot (x, j) = (x + a, j)$. Now suppose that $m(f) = m(c)$ or
+$\rho(f) < \rho(c)$ for every cell $c$ of $K$ with at most $M+1$ factors
+and every face $f$ of $c$. Then two cells of a chain with the same value
+of $\rho$ have the same value of $m$, so that $c \mapsto (m(c), \rho(c))$
+is an equivariant simplicial map from the barycentric subdivision to the
+join. Dold's
 theorem excludes such a map when the domain is $(M-1)$-connected, as
 Meunier's complex is~\cite[Section~3.3]{Meu14}. Theorem~\ref{thm:tucker}
 asks for the condition on the facets only, and is thus stronger than this
@@ -224,8 +234,9 @@ the form of~\cite[Theorem~2.3.1]{Mat03}, is about the labellings of the
 vertices of a triangulation of the ball of dimension $M$, antipodally
 symmetric on its boundary, by labels in $\{\pm 1, \dots, \pm M\}$ that
 are antipodal on the boundary: there is a complementary edge, that is, two
-adjacent vertices with opposite labels. For a barycentric subdivision, the
-vertices are the cells and the edges join a cell $c$ to its faces $f$, and
+adjacent vertices with opposite labels. For the barycentric subdivision,
+the vertices are the cells and the edges join a cell $c$ to its faces $f$,
+and
 a complementary edge is a face $f$ of $c$ with $\lambda(f) = -\lambda(c)$:
 the signs are opposite and $|\lambda(f)| = |\lambda(c)|$.
 Theorem~\ref{thm:tucker} asks for a facet instead of a face, and allows
@@ -241,42 +252,58 @@ $\rho(f) < \rho(c)$.
 \emph{Chains and cochains.} They are used on two kinds of objects: the
 sequences $s = (x_0, \dots, x_d)$ of elements of $\Zp$, of dimension $d$,
 and the cells of $K$. A \emph{cochain} is a map from these objects to
-$\Zp$. A \emph{chain} is a formal linear combination
+$\Zp$. Here, and unlike the chains of the barycentric subdivision, we
+define a \emph{chain} as a formal linear combination
 $h = \sum_s h_s \, s$ of finitely many of these objects, with coefficients
 $h_s \in \Zp$: for instance $(0, 1) - (1, 0)$ is a chain of dimension
 $1$ on sequences, and a chain of $K$ is a formal sum of cells, each of
 which is itself a sequence of factors. The value of a cochain $\varphi$ on
 a chain $h$ is $\langle \varphi, h \rangle = \sum_s h_s \, \varphi(s)$.
-For each map $B$ on cochains defined below, its \emph{transpose} $B^*$ is
-the map on chains such that
-$\langle \varphi, B^* h \rangle = \langle B \varphi, h \rangle$; the
+Each map $B$ on cochains defined below is given by a formula
+$B \varphi(s) = \sum_t \beta_{s, t} \, \varphi(t)$ with coefficients
+$\beta_{s, t} \in \Zp$, finitely many of them nonzero for each $s$. Its
+\emph{transpose} is the map $B^*$ on chains defined by
+$B^* s = \sum_t \beta_{s, t} \, t$ and extended linearly, so that
+$\langle \varphi, B^* h \rangle = \langle B \varphi, h \rangle$. The
 \emph{boundary} $\partial$ of chains is the transpose of the coboundary of
-cochains.
+cochains, $\delta$ on sequences and $\partial^*$ on the cells of $K$, which
+are defined in the next two steps.
 
 \emph{Cochains on sequences.} A cochain of dimension $d$ on sequences is a
 map $u$ from the sequences $s = (x_0, \dots, x_d)$ of elements of $\Zp$ to
 $\Zp$. Its coboundary is
 $\delta u(x_0, \dots, x_{d+1}) = \sum_i (-1)^i u(x_0, \dots, \widehat{x_i},
-\dots, x_{d+1})$, where $\widehat{x_i}$ means that $x_i$ is omitted, and
-$\delta \delta u = 0$. The group $\Zp$ acts on the
+\dots, x_{d+1})$, where $\widehat{x_i}$ means that $x_i$ is omitted.
+Then $\delta(\delta u)$ is the zero cochain: each sequence obtained from
+$s$ by removing two elements appears twice in $\delta(\delta u)(s)$, with
+opposite signs. The group $\Zp$ acts on the
 sequences by $s + k = (x_0 + k, \dots, x_d + k)$. Let $A_d$ be the
 difference $A_d u(s) = u(s+1) - u(s)$ if $d$ is odd, and the norm
 $A_d u(s) = \sum_{k \in \Zp} u(s+k)$ if $d$ is even. The maps $A_d$ commute
 with $\delta$ and $A_d A_{d+1} = 0$. Call $u$ \emph{normalized} if it
 vanishes on the sequences with two equal consecutive elements; $\delta$ and
-$A_d$ preserve this property. The sequence complex is exact for the $A_d$,
-with an explicit primitive: if $A_{d+1} u = 0$, then $A_d P_d u = u$ on the
-nonempty sequences, where $P_d u(s) = u(s)$ if $x_0 = 0$ and $0$ otherwise
-for $d$ even, and $P_d u(s) = \sum_{0 \le i < x_0} u(s + i - x_0)$ for $d$
-odd, reading $x_0$ as an integer in $\{0, \dots, p-1\}$. The primitive of a
-normalized cochain is normalized.
+$A_d$ preserve this property. A \emph{primitive} of a cochain $u$ of
+dimension $d$ for $A_d$ is a cochain $w$ of dimension $d$ such that
+$A_d w = u$. If $A_{d+1} u = 0$, an explicit primitive of $u$ is the
+cochain $P_d u$ defined as follows on the sequences
+$s = (x_0, \dots, x_d)$, reading their first element $x_0$ as an integer in
+$\{0, \dots, p-1\}$: for $d$ even, $P_d u(s) = u(s)$ if $x_0 = 0$ and
+$P_d u(s) = 0$ otherwise; for $d$ odd,
+$P_d u(s) = \sum_{0 \le i < x_0} u(s + i - x_0)$. Indeed, for $d$ even,
+$u$ is constant on the orbit of $s$ and exactly one sequence $s + k$ has
+first element $0$; for $d$ odd, the sum of $u$ over the orbit of $s$ is
+$0$, and $P_d u(s + 1) - P_d u(s)$ telescopes to $u(s)$. The primitive
+$P_d u$ of a normalized cochain $u$ is normalized.
 
 \emph{Cochains of $K$.} A cochain $\varphi$ maps the cells to $\Zp$, and its
 coboundary is the signed sum
 $\partial^* \varphi(c) = \sum \pm \varphi(f)$ over the facets $f$ of $c$,
 where replacing the edge $[k, r]$ of $c$ with $(k+1, r)$ has the sign
 $(-1)^e$ and with $(k, r)$ the sign $-(-1)^e$, $e$ being the number of
-edges before $[k, r]$ in $c$. Then $\partial^* \partial^* \varphi = 0$.
+edges before $[k, r]$ in $c$. Then $\partial^*(\partial^* \varphi)$ is the
+zero cochain: each cell obtained from $c$ by replacing two of its edges
+with ends appears twice in $\partial^*(\partial^* \varphi)(c)$, with
+opposite signs.
 
 \emph{From labels to cochains.} For a cochain $u$ of dimension $d$ on
 sequences, let $\Phi_d u(c)$ be the signed sum, over the flags
@@ -289,11 +316,16 @@ $d$ times from $\rho(c) < d$, so two consecutive cells of the flag have the
 same label $m$.
 
 \emph{From sequences to chains of $K$.} For a sequence $l = (r_0, \dots,
-r_d)$ of paths, let $Q_l$ be the chain of the cells $([k_0, r_0], \dots,
-[k_d, r_d])$ with $0 \le k_i < n$, the product of the paths $r_0, \dots,
-r_d$, and let $O_l$ be the part of its boundary in $K$, the signed sum of
-the products where one factor $[k_i, r_i]$ is replaced with the end
-$(n, r_i)$. The other part of the boundary of $Q_l$ is made of the products
+r_d)$ of paths, let
+\[ Q_l = \sum_{0 \le k_0, \dots, k_d < n} ([k_0, r_0], \dots, [k_d, r_d]),
+\]
+the sum of the cells of the product of the paths $r_0, \dots, r_d$, and let
+$O_l$ be the part of its boundary in $K$,
+\[ O_l = \sum_{i = 0}^{d} (-1)^i \sum_{k_0, \dots, \widehat{k_i}, \dots,
+   k_d} ([k_0, r_0], \dots, [k_{i-1}, r_{i-1}], (n, r_i), [k_{i+1}, r_{i+1}],
+   \dots, [k_d, r_d]), \]
+where the indices $k_j$ range over $\{0, \dots, n-1\}$ and the factor
+$[k_i, r_i]$ is replaced with the end $(n, r_i)$. The other part of the boundary of $Q_l$ is made of the products
 $Q_{l'}$ where one path is replaced with the centre, $l'$ being $l$ without
 one element, so that the boundary of $O_l$ is the alternating sum of the
 $O_{l'}$: $l \mapsto O_l$ is an equivariant chain map from the sequences to
@@ -315,8 +347,8 @@ normalized cochain $w_d$ of dimension $d$ such that $\delta A_d w_d = 0$
 and $\mathrm{ev}_d A_d w_d = 1$. For $d = 0$, take $w_0 = P_0 1$, so that
 $A_0 w_0 = 1$ and $\mathrm{ev}_0 1 = 1$. For $d < M$, the cochain
 $u = \delta w_d$ satisfies $A_{d+2} u = \delta A_d w_d = 0$, so
-$w_{d+1} = P_{d+1} u$ satisfies $A_{d+1} w_{d+1} = \delta w_d$ on the
-nonempty sequences, hence $\delta A_{d+1} w_{d+1} = 0$ and
+$w_{d+1} = P_{d+1} u$ satisfies $A_{d+1} w_{d+1} = \delta w_d$,
+hence $\delta A_{d+1} w_{d+1} = 0$ and
 $\mathrm{ev}_{d+1} A_{d+1} w_{d+1} = \mathrm{ev}_{d+1} \delta w_d =
 \mathrm{ev}_d A_d w_d = 1$. For $d = M$, the cells in the support of $h_M$
 have $M+1$ factors, so $\rho < M$ on them, and $\Phi_M A_M w_M$ vanishes on
