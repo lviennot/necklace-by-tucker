@@ -238,4 +238,6 @@ theorem necklace_splitting (n t q : ℕ) (hq : 0 < q) (c : Fin n → Fin t)
       rw [hc']
     rw [this, hf, hbeads, Nat.mul_div_cancel' (by rw [← hbeads]; exact hc i)]
 
+#print axioms necklace_splitting
+
 end Lax131068Proofs.NecklaceSplitting

@@ -268,4 +268,6 @@ theorem zp_tucker (p n M : ℕ) (hp : 2 ≤ p) (hn : 0 < n)
   rw [ew] at h0
   exact one_ne_zero h0
 
+#print axioms zp_tucker
+
 end Lax131068Proofs.ZpTucker
