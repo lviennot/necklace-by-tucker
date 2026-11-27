@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=3cm]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+
+\title{Splitting necklaces with a Tucker lemma}
+\author{Laurent Viennot}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The necklace splitting theorem of Alon (1987) states that an open necklace
+with beads of $t$ types, the number of beads of each type being a multiple
+of $q$, can be cut at $t(q-1)$ places at most so that the resulting
+intervals can be distributed among $q$ thieves, each thief receiving the
+same number of beads of each type. We give a combinatorial proof, formalized
+in Lean. It rests on a Tucker lemma for $\Zp$ on the complex used by Meunier
+(2014) to encode the cuts, proved for every $p \ge 2$ with cochains on
+sequences of elements of $\Zp$. For a prime number of thieves, the cells of
+the complex are labelled with the thieves who can receive the most beads of
+each type, and a counting argument gives a fair division from a cell on
+which all the thieves can win for all the types. The general case follows
+by composition, as in Alon's paper.
+\end{abstract}
+
+\section{Introduction}
+
+A necklace with beads of $t$ types is to be divided fairly among $q$ thieves
+with as few cuts as possible. Goldberg and West proved that $t$ cuts suffice
+for two thieves~\cite{GW85}, a short proof by the Borsuk--Ulam theorem was
+given by Alon and West~\cite[Proposition~2.1]{AW86}, and Alon proved that
+$t(q-1)$ cuts suffice in general~\cite[Theorem~1.1]{Alo87}. Alon's proof
+reduces the theorem to a continuous version~\cite[Theorem~2.1]{Alo87}, which
+is proved for an odd prime number of thieves with a theorem of B\'ar\'any,
+Shlosman and Sz\H{u}cs on $\Zp$-actions~\cite[Proposition~3.1]{Alo87}, and
+then for all numbers of thieves by composition~\cite[Proposition~3.2]{Alo87}.
+
+Combinatorial proofs replace the topological theorem by a lemma on
+labellings. P\'alv\"olgyi gave one for two thieves with Tucker's
+lemma~\cite{Pal09}, and Meunier gave one for any number of thieves with a
+$\Zp$-version of Tucker's lemma for a complex of products of paths, the
+simplotopal Ky Fan theorem~\cite[Theorem~3.3]{Meu14}. The proof of
+\cite[Theorem~3.3]{Meu14} uses the cochains of Hanke, Sanyal, Schultz and
+Ziegler~\cite{HSSZ09} or, alternatively, those of~\cite{Meu06}.
+
+We give a proof in the same line, with three simplifications. The complex
+$K$ is the one of Meunier, except that the factors at the centre of the star
+are omitted (Section~\ref{sec:complex}). The Tucker lemma is stated for
+labels of the cells, not of the vertices, and it is proved for every
+$p \ge 2$ with explicit cochains on sequences of elements of $\Zp$
+(Section~\ref{sec:tucker}). The counting argument that gives a fair division
+is phrased with the sets of thieves that can receive each bead
+(Section~\ref{sec:necklace}).
+
+All the definitions and statements below are formalized in Lean, together
+with the proofs. The formal statements are the concepts of this submission,
+and the passages of this paper that correspond to them are marked.
+
+\section{Necklaces}
+
+% lax begin Lax131068.Necklace
+\begin{definition}[Necklaces and fair divisions]
+An open necklace consists of $n$ beads $0, \dots, n-1$ in a row, the bead $b$
+being of type $c(b) \in \{0, \dots, t-1\}$. A \emph{division} among $q$
+thieves is a map $a$ giving the bead $b$ to the thief
+$a(b) \in \{0, \dots, q-1\}$. Its number of \emph{cuts} is the number of
+$b < n-1$ such that $a(b) \neq a(b+1)$. It is \emph{fair} if each thief
+receives the same number of beads of each type, that is, if
+\[ q \cdot \#\{b : c(b) = i,\ a(b) = j\} = \#\{b : c(b) = i\} \]
+for all types $i$ and thieves $j$.
+\end{definition}
+% lax end
+
+A fair division with $s$ cuts is what Alon calls a $q$-splitting of size
+$s$~\cite[Section~1]{Alo87}, after merging the consecutive intervals given
+to the same thief.
+
+% lax begin Lax131068.NecklaceSplitting
+\begin{theorem}[Alon~{\cite[Theorem~1.1]{Alo87}}]\label{thm:necklace}
+Let $q \ge 1$. If the number of beads of each type is a multiple of $q$, the
+necklace has a fair division among $q$ thieves with at most $t(q-1)$ cuts.
+\end{theorem}
+% lax end
+
+The second part of~\cite[Theorem~1.1]{Alo87}, which says that $t(q-1)$ is
+best possible, is not considered here.
+
+\section{The complex of the cuts}\label{sec:complex}
+
+Let $p \ge 2$ and $n \ge 1$. Following~\cite[Section~3.2]{Meu14}, let $R$ be
+the star made of $p$ paths of length $n$ with a common end $o$, the centre.
+The paths are indexed by $r \in \Zp$, and the vertices of the path $r$ are
+$o, (1, r), \dots, (n, r)$. In the encoding of the necklaces, the vertex
+$(k, r)$ is a cut before the bead $k$ with the thief $r$, and the edge
+between $(k, r)$ and $(k+1, r)$ is a cut that moves across the bead $k$.
+
+% lax begin Lax131068.StarComplex
+\begin{definition}[The complex $K$]
+A \emph{factor} is a vertex $(k, r)$ of $R$ other than the centre, with
+$1 \le k \le n$, or an edge $[k, r]$ of $R$ between the vertices at distance
+$k$ and $k+1$ of the centre on the path $r$, with $0 \le k < n$. A
+\emph{cell} is a finite sequence of factors, and its dimension is its
+number of edges. The cells of $K$ are those having a factor $(n, r)$, an end
+of a path, for some $r$. The group $\Zp$ acts on the cells by shifting the
+paths: $a \cdot (k, r) = (k, r+a)$ and $a \cdot [k, r] = [k, r+a]$. A
+\emph{facet} of a cell is obtained by replacing one of its edges $[k, r]$
+with one of the two ends of the edge: $(k+1, r)$, or $(k, r)$ if $k \ge 1$;
+if $k = 0$ the end is the centre and the edge is removed.
+\end{definition}
+% lax end
+
+The facets of a cell of $K$ are in $K$, and the action of $\Zp$ on $K$ is
+free. Meunier's complex~\cite[Section~3.2]{Meu14} is made of the products
+of $N = t(p-1)+1$ faces of $R$, one of them at least being an end of a path.
+Omitting the factors equal to $o$ maps it onto the cells of $K$ with at most
+$N$ factors, but this map identifies cells, for instance $(o, (n, r))$ and
+$((n, r), o)$. Each cell of $K$ has a factor that is a vertex, so the cells
+of $K$ with at most $M+1$ factors have dimension at most $M$.
+
+\section{A Tucker lemma for \texorpdfstring{$\Zp$}{Zp}}\label{sec:tucker}
+
+% lax begin Lax131068.ZpTucker
+\begin{theorem}[A Tucker lemma for $\Zp$]\label{thm:tucker}
+Let $p \ge 2$, $n \ge 1$ and $M \ge 0$. Give each cell $c$ of $K$ with at
+most $M+1$ factors a label $(m(c), \rho(c)) \in \Zp \times \{0, \dots,
+M-1\}$, such that $m(a \cdot c) = m(c) + a$ for all $a \in \Zp$. Then some
+of these cells $c$ has a facet $f$ such that $m(f) \neq m(c)$ and
+$\rho(f) \ge \rho(c)$.
+\end{theorem}
+% lax end
+
+The integer $p$ need not be prime. If the conclusion fails, the labels
+define an equivariant simplicial map from the barycentric subdivision of
+the cells of $K$ with at most $M+1$ factors, of dimension $M$, to the join
+of $M$ copies of $\Zp$, of dimension $M-1$, and Theorem~\ref{thm:tucker} is
+a combinatorial form, for this complex, of Dold's theorem~\cite{Dol83}
+(see also~\cite[Section~6.2]{Mat03}). Other versions of Tucker's lemma for
+$\Zp$ are~\cite[Lemma~5.3]{Zie02}, \cite[Theorem~2]{Meu06},
+\cite[Theorem~5.4]{HSSZ09} and the simplotopal Ky Fan
+theorem~\cite[Theorem~3.3]{Meu14}, which is about vertex maps on Meunier's
+complex.
+
+% lax begin Lax131068Proofs.ZpTucker.zp_tucker
+\paragraph{Proof.}
+Suppose that the conclusion fails: for every cell $c$ of $K$ with at most
+$M+1$ factors and every facet $f$ of $c$, $m(f) = m(c)$ or
+$\rho(f) < \rho(c)$. All the chains and cochains have coefficients in $\Zp$.
+
+\emph{Cochains on sequences.} A cochain of dimension $d$ on sequences is a
+map $u$ from the sequences $s = (x_0, \dots, x_d)$ of elements of $\Zp$ to
+$\Zp$. Its coboundary is
+$\delta u(x_0, \dots, x_{d+1}) = \sum_i (-1)^i u(x_0, \dots, \widehat{x_i},
+\dots, x_{d+1})$, and $\delta \delta u = 0$. The group $\Zp$ acts on the
+sequences by $s + k = (x_0 + k, \dots, x_d + k)$. Let $A_d$ be the
+difference $A_d u(s) = u(s+1) - u(s)$ if $d$ is odd, and the norm
+$A_d u(s) = \sum_{k \in \Zp} u(s+k)$ if $d$ is even. The maps $A_d$ commute
+with $\delta$ and $A_d A_{d+1} = 0$. Call $u$ \emph{normalized} if it
+vanishes on the sequences with two equal consecutive elements; $\delta$ and
+$A_d$ preserve this property. The sequence complex is exact for the $A_d$,
+with an explicit primitive: if $A_{d+1} u = 0$, then $A_d P_d u = u$ on the
+nonempty sequences, where $P_d u(s) = u(s)$ if $x_0 = 0$ and $0$ otherwise
+for $d$ even, and $P_d u(s) = \sum_{0 \le i < x_0} u(s + i - x_0)$ for $d$
+odd, reading $x_0$ as an integer in $\{0, \dots, p-1\}$. The primitive of a
+normalized cochain is normalized.
+
+\emph{Cochains of $K$.} A cochain $\varphi$ maps the cells to $\Zp$, and its
+coboundary is the signed sum
+$\partial^* \varphi(c) = \sum \pm \varphi(f)$ over the facets $f$ of $c$,
+where replacing the edge $[k, r]$ of $c$ with $(k+1, r)$ has the sign
+$(-1)^e$ and with $(k, r)$ the sign $-(-1)^e$, $e$ being the number of
+edges before $[k, r]$ in $c$. Then $\partial^* \partial^* \varphi = 0$.
+
+\emph{From labels to cochains.} For a cochain $u$ of dimension $d$ on
+sequences, let $\Phi_d u(c)$ be the signed sum, over the flags
+$c = c_d, c_{d-1}, \dots, c_0$ where each $c_{i-1}$ is a facet of $c_i$, of
+$u(m(c_d), m(c_{d-1}), \dots, m(c_0))$. Then
+$\Phi_{d+1} \delta u = \partial^* \Phi_d u$, and $\Phi_d$ commutes with the
+action on the cells with at most $M+1$ factors. If $u$ is normalized and
+$\rho(c) < d$, then $\Phi_d u(c) = 0$: along a flag, $\rho$ cannot decrease
+$d$ times from $\rho(c) < d$, so two consecutive cells of the flag have the
+same label $m$.
+
+\emph{From sequences to chains of $K$.} For a sequence $l = (r_0, \dots,
+r_d)$ of paths, let $Q_l$ be the chain of the cells $([k_0, r_0], \dots,
+[k_d, r_d])$ with $0 \le k_i < n$, the product of the paths $r_0, \dots,
+r_d$, and let $O_l$ be the part of its boundary in $K$, the signed sum of
+the products where one factor $[k_i, r_i]$ is replaced with the end
+$(n, r_i)$. The other part of the boundary of $Q_l$ is made of the products
+$Q_{l'}$ where one path is replaced with the centre, $l'$ being $l$ without
+one element, so that the boundary of $O_l$ is the alternating sum of the
+$O_{l'}$: $l \mapsto O_l$ is an equivariant chain map from the sequences to
+$K$, and $O_l$ is a sum of cells with $d+1$ factors.
+
+\emph{Hemispheres.} Let $H_0 = (0)$ and $H_{d+1} = 0 * A_d^* H_d$, where
+$A_d^*$ is the transpose of $A_d$ and $0 * {}$ puts $0$ in front of the
+sequences. Then $\partial H_{d+1} = A_d^* H_d$. The chains $h_d$ of $K$
+image of $H_d$ by $l \mapsto O_l$ thus satisfy the relations
+$\partial h_{2j} = (\nu - \mathrm{id}) h_{2j-1}$ and
+$\partial h_{2j+1} = \sum_{r \in \Zp} \nu^r h_{2j}$, where $\nu$ is the
+action of $1$, as the chains $h_d$ of~\cite[Proof of Theorem~3.3,
+(i)]{Meu14}. Let $\mathrm{ev}_d u = \langle \Phi_d u, h_d \rangle$. The
+previous relations give $\mathrm{ev}_{d+1} \delta u = \mathrm{ev}_d A_d u$
+for $d < M$.
+
+\emph{The chain of primitives.} By induction on $d \le M$, there is a
+normalized cochain $w_d$ of dimension $d$ such that $\delta A_d w_d = 0$
+and $\mathrm{ev}_d A_d w_d = 1$. For $d = 0$, take $w_0 = P_0 1$, so that
+$A_0 w_0 = 1$ and $\mathrm{ev}_0 1 = 1$. For $d < M$, the cochain
+$u = \delta w_d$ satisfies $A_{d+2} u = \delta A_d w_d = 0$, so
+$w_{d+1} = P_{d+1} u$ satisfies $A_{d+1} w_{d+1} = \delta w_d$ on the
+nonempty sequences, hence $\delta A_{d+1} w_{d+1} = 0$ and
+$\mathrm{ev}_{d+1} A_{d+1} w_{d+1} = \mathrm{ev}_{d+1} \delta w_d =
+\mathrm{ev}_d A_d w_d = 1$. For $d = M$, the cells in the support of $h_M$
+have $M+1$ factors, so $\rho < M$ on them, and $\Phi_M A_M w_M$ vanishes on
+them since $A_M w_M$ is normalized. Hence $\mathrm{ev}_M A_M w_M = 0 \neq
+1$, a contradiction. \qed
+% lax end
+
+\begin{remark}
+The proof follows the structure of the proof of~\cite[Theorem~3.3]{Meu14}.
+The chain map $\Phi_d$ replaces the composition of the chain map of the
+simplotopal map, the barycentric subdivision and the map to the join of
+copies of $\Zp$, and the cochains $A_d w_d$ replace the cochains
+of~\cite{HSSZ09} or~\cite{Meu06}. The chains $h_d$ form a generalized sphere
+in the sense of~\cite[Definition~5.1]{HSSZ09}, up to the exchange of the
+roles of the difference and the norm.
+\end{remark}
+
+\section{Splitting necklaces}\label{sec:necklace}
+
+\subsection{A prime number of thieves}
+
+Let $p$ be a prime number, and consider a necklace of $n \ge 1$ beads in
+which the number of beads of each type is $p C_i$ for the type $i$. Let
+$t'$ be the number of types that occur and $M = t'(p-1)$.
+
+\emph{Owners.} A cell $c$ of $K$ gives each bead $b$ a set of
+\emph{owners}: read the factors of $c$ in order; a factor $(k, r)$ or
+$[k, r]$ with $b < k$ gives the owner $r$ and stops the reading; an edge
+$[b, r]$ gives the owner $r$ and the reading goes on; the other factors are
+skipped. Since $c$ has a factor $(n, r)$, each bead has an owner. A
+\emph{choice} for $c$ gives each bead one of its owners; every choice is
+realized by a vertex of $c$, that is, a sequence of at most as many cuts as
+$c$ has factors, one of them at the position $n$. As in~\cite[Section~3.2]{Meu14},
+a vertex $((k_1, r_1), \dots, (k_N, r_N))$ gives the bead $b$ to the thief
+$r_j$ of the first cut with $b < k_j$. The owners of a bead for a facet of
+$c$ are owners for $c$, and $\sum_b (|\mathrm{owners}(b)| - 1)$ is at most
+the number of factors of $c$ minus one.
+
+\emph{Winners and labels.} For a choice and a type $i$, the \emph{winner}
+is the thief who receives the most beads of type $i$, ties being broken by
+the first such bead. Let $W_i(c)$ be the set of the winners of type $i$
+for the choices for $c$. These sets are shifted by the action, and the
+sets for a facet are contained in the sets for $c$. Suppose that no cell
+of $K$ with at most $M+1$ factors has $W_i(c) = \Zp$ for all the types $i$
+that occur. Label such a cell with
+\[ m(c) = \frac{1}{|W_i(c)|} \sum_{x \in W_i(c)} x \quad \text{and} \quad
+   \rho(c) = \sum_i (|W_i(c)| - 1), \]
+where $i$ is the first type with $W_i(c) \neq \Zp$; the division
+by $|W_i(c)| < p$ uses that $p$ is prime and makes $m$ equivariant. Then
+$\rho(c) < M$, and for a facet $f$ of $c$, either the sets $W_i$ are the
+same and $m(f) = m(c)$, or one is smaller and $\rho(f) < \rho(c)$. This
+contradicts Theorem~\ref{thm:tucker}.
+
+\emph{Counting.} So some cell $c$ of $K$ with at most $M+1$ factors has
+$W_i(c) = \Zp$ for all the types $i$ that occur. Fix such a type $i$, let
+$\mu(r)$ be the number of beads of type $i$ that $r$ may own, and let
+$\sigma_i = \sum (|\mathrm{owners}(b)| - 1)$ over the beads $b$ of type
+$i$, so that $\sum_r \mu(r) = p C_i + \sigma_i$. Each thief $r$ is a winner
+for some choice, where he receives at least $C_i$ beads, so
+$\mu(r) \ge C_i$. If $\mu(r) = C_i$, all the thieves receive exactly $C_i$
+beads of type $i$ in that choice; and this happens for at most one thief,
+by the tie-breaking rule. Hence $\sigma_i \ge p-1$. Summing over the types,
+$\sum_i \sigma_i \le M = t'(p-1)$, so $\sigma_i = p-1$ for each type. Then
+some thief $r$ has $\mu(r) = C_i$, otherwise $\sum_r \mu(r) \ge p(C_i + 1)
+> pC_i + \sigma_i$, and its winning choice is fair for the type $i$. The
+choices for the different types are on disjoint beads, so they combine into
+one choice that is fair for all the types. It is realized by a vertex of
+$c$, which has at most $M+1$ cuts, one of them at the end of the necklace:
+the division has at most $M \le t(p-1)$ cuts.
+
+This replaces the hypergraph argument of~\cite[Lemmas~3.2 and 3.4]{Meu14}.
+
+\subsection{Composition}
+
+As in the proof of~\cite[Proposition~3.2]{Alo87}, if every necklace with
+beads of $t$ types has a fair division among $q_1$ thieves with at most
+$t(q_1 - 1)$ cuts, and similarly for $q_2$, then the same holds for
+$q_1 q_2$ thieves: divide the necklace fairly among $q_1$ thieves with at
+most $t(q_1 - 1)$ cuts, put the beads of each thief together to form $q_1$
+necklaces, and divide each of them fairly among $q_2$ thieves with at most
+$t(q_2-1)$ cuts. In total there are at most
+$t(q_1 - 1) + q_1 t(q_2 - 1) = t(q_1 q_2 - 1)$ cuts.
+
+% lax begin Lax131068Proofs.NecklaceSplitting.necklace_splitting
+\paragraph{Proof of Theorem~\ref{thm:necklace}.}
+By induction on $q$: for $q = 1$ there is nothing to cut; otherwise
+$q = p q'$ with $p$ prime, and the prime case and the composition apply. \qed
+% lax end
+
+\section{Formalization}
+
+The concepts of this submission are the definitions of the necklaces and
+of the complex $K$, and the statements of Theorems~\ref{thm:necklace}
+and~\ref{thm:tucker}. The proof of Theorem~\ref{thm:necklace} assumes
+Theorem~\ref{thm:tucker}, which is proved separately; the prime case and the
+composition are auxiliary lemmas of that proof. In the formal statement of
+Theorem~\ref{thm:tucker}, the labels are defined on all the sequences of
+factors, but only their values on the cells of $K$ with at most $M+1$
+factors matter.
+
+\begin{thebibliography}{HSSZ09}
+
+\bibitem[Alo87]{Alo87}
+N.~Alon, Splitting necklaces, \emph{Advances in Mathematics} 63 (1987),
+247--253.
+
+\bibitem[AW86]{AW86}
+N.~Alon and D.~B. West, The Borsuk--Ulam theorem and bisection of
+necklaces, \emph{Proceedings of the American Mathematical Society} 98
+(1986), 623--628.
+
+\bibitem[Dol83]{Dol83}
+A.~Dold, Simple proofs of some Borsuk--Ulam results, in \emph{Proceedings
+of the Northwestern Homotopy Theory Conference}, Contemporary Mathematics
+19 (1983), 65--69.
+
+\bibitem[GW85]{GW85}
+C.~H. Goldberg and D.~B. West, Bisection of circle colorings, \emph{SIAM
+Journal on Algebraic and Discrete Methods} 6 (1985), 93--106.
+
+\bibitem[HSSZ09]{HSSZ09}
+B.~Hanke, R.~Sanyal, C.~Schultz and G.~M. Ziegler, Combinatorial Stokes
+formulas via minimal resolutions, \emph{Journal of Combinatorial Theory,
+Series A} 116 (2009), 404--420.
+
+\bibitem[Mat03]{Mat03}
+J.~Matou\v{s}ek, \emph{Using the Borsuk--Ulam theorem}, Springer, 2003.
+
+\bibitem[Meu06]{Meu06}
+F.~Meunier, A $\mathbb{Z}_q$-Fan theorem, technical report, presented at
+the workshop Topological Combinatorics, Stockholm (2006).
+
+\bibitem[Meu14]{Meu14}
+F.~Meunier, Simplotopal maps and necklace splitting, \emph{Discrete
+Mathematics} 323 (2014), 14--26.
+
+\bibitem[P\'al09]{Pal09}
+D.~P\'alv\"olgyi, Combinatorial necklace splitting, \emph{The Electronic
+Journal of Combinatorics} 16 (2009), R79.
+
+\bibitem[Zie02]{Zie02}
+G.~M. Ziegler, Generalized Kneser coloring theorems with combinatorial
+proofs, \emph{Inventiones Mathematicae} 147 (2002), 671--691.
+
+\end{thebibliography}
+
+\end{document}

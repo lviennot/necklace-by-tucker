@@ -6,6 +6,9 @@ title: "Splitting necklaces with a Tucker lemma"
 authors:
   - name: Laurent Viennot
     github: lviennot
+paper:
+  folder: paper
+  main: main.tex
 bibEntries:
   - |
     @article{Alon1987,
