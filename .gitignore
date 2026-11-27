@@ -3,3 +3,5 @@ paper.pdf
 paper-web.tar
 lake-manifest.json
 .lake/
+necklace-by-tucker.code-workspace
+.latex-out/

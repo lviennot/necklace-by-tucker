@@ -16,7 +16,8 @@ Then some cell *c* has a facet *f* such that *m*(*f*) ≠ *m*(*c*) and
 This is a combinatorial form, for the complex *K*, of Dold's theorem, which
 says that there is no equivariant map from a sufficiently connected space
 to a space of smaller dimension on which ℤ_*p* acts freely. Indeed, if the
-conclusion fails, the labels define an equivariant simplicial map from the
+conclusion fails even for the faces *f* of *c*, and not only for its
+facets, the labels define an equivariant simplicial map from the
 barycentric subdivision of *K*, of dimension *M*, to the join of *M* copies
 of ℤ_*p*, of dimension *M* − 1.
 
