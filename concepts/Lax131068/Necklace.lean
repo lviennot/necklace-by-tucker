@@ -11,10 +11,6 @@ is needed between two consecutive beads that are given to different
 thieves. The division is *fair* if each thief receives the same number of
 beads of each type.
 
-The pair (*t*, *q*) is *splittable* if every necklace with beads of *t*
-types, the number of beads of each type being a multiple of *q*, has a fair
-division among *q* thieves with at most *t*(*q* − 1) cuts.
-
 A fair division with *s* cuts is what is called a *q*-splitting of size *s*
 in N. Alon, *Splitting necklaces*, Advances in Mathematics 63 (1987),
 Section 1: the necklace is partitioned into *q* parts consisting of *s* + 1
@@ -49,12 +45,5 @@ def share (c : Fin n → Fin t) (a : Fin n → Fin q) (i : Fin t) (j : Fin q) : 
 /-- Each of the `q` thieves receives one `q`-th of the beads of each type. -/
 def IsFair (c : Fin n → Fin t) (a : Fin n → Fin q) : Prop :=
   ∀ i j, q * share c a i j = beads c i
-
-/-- Every necklace with beads of `t` types, with a multiple of `q` beads of
-each type, has a fair division among `q` thieves with at most `t (q - 1)`
-cuts. -/
-def Splittable (t q : ℕ) : Prop :=
-  ∀ (n : ℕ) (c : Fin n → Fin t), (∀ i, q ∣ beads c i) →
-    ∃ a : Fin n → Fin q, cuts a ≤ t * (q - 1) ∧ IsFair c a
 
 end Lax131068.Necklace

@@ -13,6 +13,11 @@ so that each thief receives the same number of beads of each type.
 This is the first part of Theorem 1.1 of N. Alon, *Splitting necklaces*,
 Advances in Mathematics 63 (1987). The second part of that theorem, which
 says that the number *t*(*q* − 1) is best possible, is not considered here.
+For *q* = 2 the theorem is due to C. H. Goldberg and D. B. West, *Bisection
+of circle colorings*, SIAM Journal on Algebraic and Discrete Methods 6
+(1985); see also N. Alon and D. B. West, *The Borsuk–Ulam theorem and
+bisection of necklaces*, Proceedings of the American Mathematical Society 98
+(1986), Proposition 2.1.
 -/
 
 namespace Lax131068.NecklaceSplitting

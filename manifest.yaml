@@ -28,6 +28,14 @@ bibEntries:
       year    = {2014}
     }
   - |
+    @techreport{Meunier2006,
+      author      = {Fr{\'e}d{\'e}ric Meunier},
+      title       = {A {$\mathbb{Z}_q$}-{Fan} theorem},
+      institution = {INRIA},
+      note        = {Presented at the workshop Topological Combinatorics, Stockholm},
+      year        = {2006}
+    }
+  - |
     @article{AlonWest1986,
       author  = {Noga Alon and Douglas B. West},
       title   = {The {Borsuk--Ulam} theorem and bisection of necklaces},
