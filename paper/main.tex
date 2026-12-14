@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=3cm]{geometry}
 \usepackage{tikz}
+\usepackage{float}
 \usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -133,7 +134,17 @@ if $k = 0$ the end is the centre and the edge is removed.
 \end{definition}
 % lax end
 
-\begin{figure}[ht]
+
+Figure~\ref{fig:star} shows a cell of $K$ and one of its facets. The facets
+of a cell of $K$ are in $K$, and the action of $\Zp$ on $K$ is
+free. Meunier's complex~\cite[Section~3.2]{Meu14} is made of the products
+of $N = t(p-1)+1$ faces of $R$, one of them at least being an end of a path.
+Omitting the factors equal to $o$ maps it onto the cells of $K$ with at most
+$N$ factors, but this map identifies cells, for instance $(o, (n, r))$ and
+$((n, r), o)$. Each cell of $K$ has a factor that is a vertex, so the cells
+of $K$ with at most $M+1$ factors have dimension at most $M$.
+
+\begin{figure}[H]
 \centering
 \newcommand{\pt}[2]{({90+120*(#2)}:{#1})}
 \newcommand{\drawstar}{%
@@ -177,15 +188,6 @@ is replaced with its end $(3, 2)$; the other facets of $c$ replace $[2, 2]$
 with $(2, 2)$, or $[1, 1]$ with $(1, 1)$ or $(2, 1)$.}
 \label{fig:star}
 \end{figure}
-
-Figure~\ref{fig:star} shows a cell of $K$ and one of its facets. The facets
-of a cell of $K$ are in $K$, and the action of $\Zp$ on $K$ is
-free. Meunier's complex~\cite[Section~3.2]{Meu14} is made of the products
-of $N = t(p-1)+1$ faces of $R$, one of them at least being an end of a path.
-Omitting the factors equal to $o$ maps it onto the cells of $K$ with at most
-$N$ factors, but this map identifies cells, for instance $(o, (n, r))$ and
-$((n, r), o)$. Each cell of $K$ has a factor that is a vertex, so the cells
-of $K$ with at most $M+1$ factors have dimension at most $M$.
 
 \section{A Tucker lemma for \texorpdfstring{$\Zp$}{Zp}}\label{sec:tucker}
 
@@ -350,7 +352,7 @@ where one coordinate is at the centre; $h_d$ is the first part, and
 $-\sigma_{d-1} q_{d-1}$ is the second one. For instance,
 $h_0 = (v - 1) + 1 = v$.
 
-\begin{figure}[tb]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.62]
   \fill[blue!10] (0,-2) rectangle (2,2);
@@ -722,7 +724,7 @@ $c$ minus one. Figure~\ref{fig:owners} shows the owners and a choice for
 the cell of Figure~\ref{fig:star}, and for a cell in which the positions of
 the factors decrease.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \tikzset{x=1.05cm, y=1cm,
   bead/.style={circle, draw, minimum size=6mm, inner sep=0pt},
