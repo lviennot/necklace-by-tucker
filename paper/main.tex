@@ -23,7 +23,7 @@
 \newcommand{\lean}[1]{\par{\raggedright\noindent\small Lean: #1.\par}}
 
 \title{Splitting necklaces with a Tucker lemma}
-\author{Laurent Viennot}
+\author{Laurent Viennot\\ {\small Inria Paris, DI ENS}}
 \date{}
 
 \begin{document}
@@ -77,6 +77,8 @@ is phrased with the sets of thieves that can receive each bead
 All the definitions and statements below are formalized in Lean, together
 with the proofs. The formal statements are the concepts of this submission,
 and the passages of this paper that correspond to them are marked.
+This paper and the associated formalization were obtained by guiding
+Claude.
 
 \section{Necklaces}
 
@@ -249,7 +251,6 @@ Theorem~\ref{thm:tucker} asks for a facet instead of a face, and allows
 $|\lambda(f)| > |\lambda(c)|$.
 \end{remark}
 
-% lax begin Lax131068Proofs.ZpTucker.zp_tucker
 \paragraph{Proof.}
 Suppose that the conclusion fails: for every cell $c$ of $K$ with at most
 $M+1$ factors and every facet $f$ of $c$,
@@ -260,6 +261,7 @@ The cells of $K$ with at most $M+1$ factors are called the \emph{labelled}
 cells. A facet of a labelled cell is labelled: it keeps the factor
 $(n, r)$ and has no more factors.
 
+% lax begin Lax131068Proofs.ZpTucker.zp_tucker
 \paragraph{Idea of the proof.}
 The proof only uses \emph{chains}, the formal sums of cells or of sequences
 of elements of $\Zp$ with coefficients in $\Zp$, and their boundaries. We
@@ -275,7 +277,8 @@ that all the sequences of $g_M$ repeat a label: $g_M$ collapses. The
 relations between the chains $g_d$ then propagate this collapse down to
 dimension $0$ (Lemma~\ref{lem:exact} and the conclusion), where it says
 that the single point $g_0$ is a sum of differences of points, which is
-false.
+false.%
+% lax end
 
 \paragraph{Chains on cells.}
 A \emph{chain} on cells is a formal linear combination of finitely many
@@ -641,7 +644,6 @@ there is no degenerate chain in dimension $0$ and $\sigma_1 = \nu -
 \mathrm{id}$, we get $g_0 = \nu y - y + \partial z$, hence
 $\varepsilon(g_0) = 0$, as $\varepsilon(\nu y) = \varepsilon(y)$ and
 $\varepsilon(\partial z) = 0$ for $z$ of dimension $1$, a contradiction with $\varepsilon(g_0) = 1$. \qed
-% lax end
 
 \begin{remark}
 The proof follows the structure of the proof of~\cite[Theorem~3.3]{Meu14},
@@ -671,6 +673,18 @@ of the roles of the difference and the norm.
 Let $p$ be a prime number, and consider a necklace of $n \ge 1$ beads in
 which the number of beads of each type is $p C_i$ for the type $i$. Let
 $t'$ be the number of types that occur and $M = t'(p-1)$.
+
+% lax begin Lax131068Proofs.NecklaceSplitting.necklace_splitting
+\emph{Idea of the proof.} A cell of $K$ with at most $M+1$ factors stands
+for a set of divisions with at most $M$ cuts, given by its choices. For
+each type, the thieves who receive the most beads of this type in one of
+these divisions are the winners. If no cell has all the thieves as winners
+for all the types, the sets of winners give labels $(m(c), \rho(c))$ that
+contradict Theorem~\ref{thm:tucker}. So some cell has all the thieves as
+winners for all the types, and a counting argument combines its winning
+divisions into a fair division with at most $M$ cuts.%
+% lax end
+\lean{\leanname{NecklacePrime}{745}{splits\_prime}}
 
 \emph{Choices and owners.} A division with at most $M$ cuts is encoded
 by a cell of $K$ made of at most $M+1$ vertices
