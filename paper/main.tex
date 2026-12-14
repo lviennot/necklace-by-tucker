@@ -15,6 +15,8 @@
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Zp}{\mathbb{Z}_p}
+% the Lean names of a lemma, after its statement
+\newcommand{\lean}[1]{\par{\raggedright\noindent\small Lean: #1.\par}}
 
 \title{Splitting necklaces with a Tucker lemma}
 \author{Laurent Viennot}
@@ -30,8 +32,8 @@ of $q$, can be cut at $t(q-1)$ places at most so that the resulting
 intervals can be distributed among $q$ thieves, each thief receiving the
 same number of beads of each type. We give a combinatorial proof, formalized
 in Lean. It rests on a Tucker lemma for $\Zp$ on the complex used by Meunier
-(2014) to encode the cuts, proved for every $p \ge 2$ with cochains on
-sequences of elements of $\Zp$. For a prime number of thieves, the cells of
+(2014) to encode the cuts, proved for every $p \ge 2$ with chains on the
+cells and on sequences of elements of $\Zp$. For a prime number of thieves, the cells of
 the complex are labelled with the thieves who can receive the most beads of
 each type, and a counting argument gives a fair division from a cell on
 which all the thieves can win for all the types. The general case follows
@@ -63,7 +65,7 @@ and simplifies it in three ways. The complex
 $K$ is the one of Meunier, except that the factors at the centre of the star
 are omitted (Section~\ref{sec:complex}). The Tucker lemma is stated for
 labels of the cells, not of the vertices, and it is proved for every
-$p \ge 2$ with explicit cochains on sequences of elements of $\Zp$
+$p \ge 2$ with chains on the cells and on sequences of elements of $\Zp$
 (Section~\ref{sec:tucker}). The counting argument that gives a fair division
 is phrased with the sets of thieves that can receive each bead
 (Section~\ref{sec:necklace}).
@@ -111,13 +113,13 @@ $(k, r)$ is a cut before the bead $k$ with the thief $r$, and the edge
 between $(k, r)$ and $(k+1, r)$ is a cut that moves across the bead $k$.
 
 % lax begin Lax131068.StarComplex
-\begin{definition}[The complex $K$]
+\begin{definition}[The star complex $K$]
 A \emph{factor} is a vertex $(k, r)$ of $R$ other than the centre, with
 $1 \le k \le n$, or an edge $[k, r]$ of $R$ between the vertices at distance
 $k$ and $k+1$ of the centre on the path $r$, with $0 \le k < n$. A
 \emph{cell} is a finite sequence of factors, and its dimension is its
-number of edges. The cells of $K$ are those having a factor $(n, r)$, an end
-of a path, for some $r$. The group $\Zp$ acts on the cells by shifting the
+number of edges. The \emph{star complex} $K$ is the set of the cells having
+a factor $(n, r)$, an end of a path, for some $r$. The group $\Zp$ acts on the cells by shifting the
 paths: $a \cdot (k, r) = (k, r+a)$ and $a \cdot [k, r] = [k, r+a]$. A
 \emph{facet} of a cell is obtained by replacing one of its edges $[k, r]$
 with one of the two ends of the edge: $(k+1, r)$, or $(k, r)$ if $k \ge 1$;
@@ -187,12 +189,12 @@ Let $p \ge 2$, $n \ge 1$ and $M \ge 0$. Give each cell $c$ of $K$ with at
 most $M+1$ factors a label $(m(c), \rho(c)) \in \Zp \times \{0, \dots,
 M-1\}$, such that $m(a \cdot c) = m(c) + a$ for all $a \in \Zp$. Then some
 of these cells $c$ has a facet $f$ such that $m(f) \neq m(c)$ and
-$\rho(f) \ge \rho(c)$.
-\end{theorem}
+$\rho(f) \ge \rho(c)$.%
 % lax end
+\end{theorem}
 
 The integer $p$ need not be prime. Theorem~\ref{thm:tucker} is a
-combinatorial form, for the complex $K$, of Dold's theorem~\cite{Dol83}
+combinatorial form, for the star complex $K$, of Dold's theorem~\cite{Dol83}
 (see also~\cite[Theorem~6.2.6]{Mat03}): there is no equivariant map from an
 $(M-1)$-connected space to a space of dimension at most $M-1$ on which $\Zp$
 acts freely. A \emph{face} of a cell $c$ is a cell obtained from $c$ by
@@ -246,124 +248,416 @@ $|\lambda(f)| > |\lambda(c)|$.
 % lax begin Lax131068Proofs.ZpTucker.zp_tucker
 \paragraph{Proof.}
 Suppose that the conclusion fails: for every cell $c$ of $K$ with at most
-$M+1$ factors and every facet $f$ of $c$, $m(f) = m(c)$ or
-$\rho(f) < \rho(c)$.
+$M+1$ factors and every facet $f$ of $c$,
+\begin{equation}\label{eq:hyp}
+m(f) = m(c) \quad\text{or}\quad \rho(f) < \rho(c).
+\end{equation}
+The cells of $K$ with at most $M+1$ factors are called the \emph{labelled}
+cells. A facet of a labelled cell is labelled: it keeps the factor
+$(n, r)$ and has no more factors.
 
-\emph{Chains and cochains.} They are used on two kinds of objects: the
-sequences $s = (x_0, \dots, x_d)$ of elements of $\Zp$, of dimension $d$,
-and the cells of $K$. A \emph{cochain} is a map from these objects to
-$\Zp$. Here, and unlike the chains of the barycentric subdivision, we
-define a \emph{chain} as a formal linear combination
-$h = \sum_s h_s \, s$ of finitely many of these objects, with coefficients
-$h_s \in \Zp$: for instance $(0, 1) - (1, 0)$ is a chain of dimension
-$1$ on sequences, and a chain of $K$ is a formal sum of cells, each of
-which is itself a sequence of factors. The value of a cochain $\varphi$ on
-a chain $h$ is $\langle \varphi, h \rangle = \sum_s h_s \, \varphi(s)$.
-Each map $B$ on cochains defined below is given by a formula
-$B \varphi(s) = \sum_t \beta_{s, t} \, \varphi(t)$ with coefficients
-$\beta_{s, t} \in \Zp$, finitely many of them nonzero for each $s$. Its
-\emph{transpose} is the map $B^*$ on chains defined by
-$B^* s = \sum_t \beta_{s, t} \, t$ and extended linearly, so that
-$\langle \varphi, B^* h \rangle = \langle B \varphi, h \rangle$. The
-\emph{boundary} $\partial$ of chains is the transpose of the coboundary of
-cochains, $\delta$ on sequences and $\partial^*$ on the cells of $K$, which
-are defined in the next two steps.
+\paragraph{Idea of the proof.}
+The proof only uses \emph{chains}, the formal sums of cells or of sequences
+of elements of $\Zp$ with coefficients in $\Zp$, and their boundaries. We
+build in $K$ chains $h_0, \dots, h_M$, where $h_0$ is a single vertex,
+$h_d$ has dimension $d$, and the boundary of $h_{d+1}$ is made of images of
+$h_d$ under the action, like the hemispheres of spheres of increasing
+dimensions (Lemma~\ref{lem:hemi}). The labels $m$ send each cell of
+dimension $d$ to a sum of sequences of $d+1$ labels, in a way that respects
+the boundaries and the action (Lemma~\ref{lem:lambda}); let $g_d$ be the
+image of $h_d$. By~\eqref{eq:hyp}, along a sequence of successive facets the
+label $m$ can only change when $\rho$ decreases, at most $M - 1$ times, so
+that all the sequences of $g_M$ repeat a label: $g_M$ collapses. The
+relations between the chains $g_d$ then propagate this collapse down to
+dimension $0$ (Lemma~\ref{lem:exact} and the conclusion), where it says
+that the single point $g_0$ is a sum of differences of points, which is
+false.
 
-\emph{Cochains on sequences.} A cochain of dimension $d$ on sequences is a
-map $u$ from the sequences $s = (x_0, \dots, x_d)$ of elements of $\Zp$ to
-$\Zp$. Its coboundary is
-$\delta u(x_0, \dots, x_{d+1}) = \sum_i (-1)^i u(x_0, \dots, \widehat{x_i},
-\dots, x_{d+1})$, where $\widehat{x_i}$ means that $x_i$ is omitted.
-Then $\delta(\delta u)$ is the zero cochain: each sequence obtained from
-$s$ by removing two elements appears twice in $\delta(\delta u)(s)$, with
-opposite signs. The group $\Zp$ acts on the
-sequences by $s + k = (x_0 + k, \dots, x_d + k)$. Let $A_d$ be the
-difference $A_d u(s) = u(s+1) - u(s)$ if $d$ is odd, and the norm
-$A_d u(s) = \sum_{k \in \Zp} u(s+k)$ if $d$ is even. The maps $A_d$ commute
-with $\delta$ and $A_d A_{d+1} = 0$. Call $u$ \emph{normalized} if it
-vanishes on the sequences with two equal consecutive elements; $\delta$ and
-$A_d$ preserve this property. A \emph{primitive} of a cochain $u$ of
-dimension $d$ for $A_d$ is a cochain $w$ of dimension $d$ such that
-$A_d w = u$. If $A_{d+1} u = 0$, an explicit primitive of $u$ is the
-cochain $P_d u$ defined as follows on the sequences
-$s = (x_0, \dots, x_d)$, reading their first element $x_0$ as an integer in
-$\{0, \dots, p-1\}$: for $d$ even, $P_d u(s) = u(s)$ if $x_0 = 0$ and
-$P_d u(s) = 0$ otherwise; for $d$ odd,
-$P_d u(s) = \sum_{0 \le i < x_0} u(s + i - x_0)$. Indeed, for $d$ even,
-$u$ is constant on the orbit of $s$ and exactly one sequence $s + k$ has
-first element $0$; for $d$ odd, the sum of $u$ over the orbit of $s$ is
-$0$, and $P_d u(s + 1) - P_d u(s)$ telescopes to $u(s)$. The primitive
-$P_d u$ of a normalized cochain $u$ is normalized.
+\paragraph{Chains on cells.}
+A \emph{chain} on cells is a formal linear combination of finitely many
+cells, with coefficients in $\Zp$; it has dimension $d$ if all its cells
+have dimension $d$. The chain $0$ is the combination with no cell, that
+is, with all coefficients equal to $0$; it has every dimension. The
+\emph{product} $c c'$ of two cells is their
+concatenation, extended bilinearly to chains; the empty cell, written $1$,
+is its unit (not to be confused with the chain $0$). 
+Write $v_{k,r}$ for the cell made of the vertex $(k, r)$,
+$e_{k,r}$ for the cell made of the edge $[k, r]$, and set $v_{0,r} = 1$: the
+centre $o$ is not a factor. Every cell is a product of such cells. The
+\emph{boundary} is the linear map $\partial$ on chains such that
+\[ \partial v_{k,r} = 0, \qquad \partial e_{k,r} = v_{k+1,r} - v_{k,r},
+   \qquad \partial (c c') = (\partial c) \, c' + (-1)^{\dim c} \, c \,
+   (\partial c') \]
+for all cells $c$ and $c'$: an edge is bounded by its two ends, and the
+boundary of a product is obtained by taking the boundary of one factor at a
+time, with the sign $-1$ for each edge before it. Thus $\partial c$ is a
+signed sum of the facets of $c$, and it has dimension $\dim c - 1$. Let
+$\varepsilon(h)$ be the sum of the coefficients of a chain $h$ of dimension
+$0$. Let $\nu$ be the action of $1 \in \Zp$ on the cells, extended linearly
+to chains, and for $d \ge 0$ let $\sigma_d$ be the map on chains
+\[ \sigma_d = \sum_{a \in \Zp} \nu^a \ \text{ if $d$ is even}, \qquad
+   \sigma_d = \nu - \mathrm{id} \ \text{ if $d$ is odd}, \]
+the sum over the orbit and the difference. A \emph{chain of $K$} is a
+combination of cells of $K$.
 
-\emph{Cochains of $K$.} A cochain $\varphi$ maps the cells to $\Zp$, and its
-coboundary is the signed sum
-$\partial^* \varphi(c) = \sum \pm \varphi(f)$ over the facets $f$ of $c$,
-where replacing the edge $[k, r]$ of $c$ with $(k+1, r)$ has the sign
-$(-1)^e$ and with $(k, r)$ the sign $-(-1)^e$, $e$ being the number of
-edges before $[k, r]$ in $c$. Then $\partial^*(\partial^* \varphi)$ is the
-zero cochain: each cell obtained from $c$ by replacing two of its edges
-with ends appears twice in $\partial^*(\partial^* \varphi)(c)$, with
+\begin{lemma}[Chains on cells]\label{lem:cells}
+On the chains on cells:
+\begin{itemize}
+\item[(a)] $\partial \partial = 0$, and $\varepsilon(\partial h) = 0$ for
+every chain $h$ of dimension $1$;
+\item[(b)] $\nu$ and $\sigma_d$ commute with $\partial$, $\nu(h h') =
+\nu(h) \nu(h')$, and $\sigma_d \sigma_{d+1} = \sigma_{d+1} \sigma_d = 0$;
+\item[(c)] $\sigma_d 1 = 0$;
+\item[(d)] the boundary of a chain of $K$ is a chain of $K$, and so is the
+product, on either side, of a chain of $K$ and a chain.
+\end{itemize}
+\end{lemma}
+\lean{(a) \texttt{bdL\_bd}, \texttt{bdL\_bdL}, \texttt{sum\_bd}; (b) \texttt{bd\_shift}, \texttt{bdL\_act}, \texttt{act\_pre} (with $h$ a cell), \texttt{sigma\_comm}, \texttt{sigma\_succ\_sigma}; (c) \texttt{sigma\_fixed}; (d), stated for cells: \texttt{mem\_support\_bd}, \texttt{inK\_facet}, \texttt{inK\_append\_left}, \texttt{inK\_append\_right}}
+
+\begin{proof}
+(a) $\partial \partial$ vanishes on the cells with one factor, and if it
+vanishes on $c$ and $c'$, then
+$\partial \partial (c c') = (\partial \partial c) c' + (-1)^{\dim c - 1}
+\partial c \, \partial c' + (-1)^{\dim c} \partial c \, \partial c' + c \,
+\partial \partial c' = 0$. A cell of dimension $1$ has two facets, with
 opposite signs.
+(b) The action commutes with the product and with the boundary of the cells
+with one factor. The sum over the orbit of a chain is unchanged by $\nu$,
+and the sum over the orbit of $\nu h - h$ is $0$.
+(c) The empty cell is fixed by $\nu$, and $p = 0$ in $\Zp$.
+(d) A facet of a cell of $K$ keeps the factor $(n, r)$, and so does a
+product.
+\end{proof}
 
-\emph{From labels to cochains.} For a cochain $u$ of dimension $d$ on
-sequences, let $\Phi_d u(c)$ be the signed sum, over the flags
-$c = c_d, c_{d-1}, \dots, c_0$ where each $c_{i-1}$ is a facet of $c_i$, of
-$u(m(c_d),$ $m(c_{d-1}), \dots, m(c_0))$. Then
-$\Phi_{d+1} \delta u = \partial^* \Phi_d u$, and $\Phi_d$ commutes with the
-action on the cells with at most $M+1$ factors. If $u$ is normalized and
-$\rho(c) < d$, then $\Phi_d u(c) = 0$: along a flag, $\rho$ cannot decrease
-$d$ times from $\rho(c) < d$, so two consecutive cells of the flag have the
-same label $m$.
+\paragraph{Hemispheres.}
+Let $E = \sum_{0 \le k < n} e_{k,0}$ be the path $0$, as a chain of
+dimension $1$, and let $v = v_{n,0}$ be its end. The sum telescopes:
+$\partial E = v - 1$, the end minus the centre. Define the chains $q_d$ by
+\[ q_0 = E, \qquad q_{d+1} = E \, (\sigma_d q_d) , \]
+and, with the convention $\sigma_{-1} q_{-1} = 1$, the empty cell,
+\[ h_d = \partial q_d + \sigma_{d-1} q_{d-1} . \]
+We will see that $q_d$ is a sum of cubes of dimension $d+1$ with a corner
+at the centre. The boundary of these cubes is made of the faces where one
+coordinate is at the end of its path, which are in $K$, and of the faces
+where one coordinate is at the centre; $h_d$ is the first part, and
+$-\sigma_{d-1} q_{d-1}$ is the second one. For instance,
+$h_0 = (v - 1) + 1 = v$.
 
-\emph{From sequences to chains of $K$.} For a sequence $l = (r_0, \dots,
-r_d)$ of paths, let
-\[ Q_l = \sum_{0 \le k_0, \dots, k_d < n} ([k_0, r_0], \dots, [k_d, r_d]),
-\]
-the sum of the cells of the product of the paths $r_0, \dots, r_d$, and let
-$O_l$ be the part of its boundary in $K$,
-\[ O_l = \sum_{i = 0}^{d} (-1)^i \sum_{k_0, \dots, \widehat{k_i}, \dots,
-   k_d} ([k_0, r_0], \dots, [k_{i-1}, r_{i-1}], (n, r_i), [k_{i+1}, r_{i+1}],
-   \dots, [k_d, r_d]), \]
-where the indices $k_j$ range over $\{0, \dots, n-1\}$ and the factor
-$[k_i, r_i]$ is replaced with the end $(n, r_i)$. The other part of the boundary of $Q_l$ is made of the products
-$Q_{l'}$ where one path is replaced with the centre, $l'$ being $l$ without
-one element, so that the boundary of $O_l$ is the alternating sum of the
-$O_{l'}$: $l \mapsto O_l$ is an equivariant chain map from the sequences to
-$K$, and $O_l$ is a sum of cells with $d+1$ factors.
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \fill[blue!10] (0,-2) rectangle (2,2);
+  \draw[gray!50] (-2,-2) grid (2,2);
+  \draw[gray, ->] (-2.6,0) -- (2.8,0) node[right] {\small $x_0$};
+  \draw[gray, ->] (0,-2.6) -- (0,2.8) node[above] {\small $x_1$};
+  \draw[blue, line width=2pt] (0,2) -- (2,2) -- (2,-2) -- (0,-2);
+  \draw[red, line width=2pt] (0,2) -- (-2,2) -- (-2,-2) -- (0,-2);
+  \fill (0,2) circle (3pt) node[above left] {\small $h_0$};
+  \fill (0,-2) circle (3pt) node[below left] {\small $\nu h_0$};
+  \fill (0,0) circle (1.5pt) node[below left] {\small $o$};
+  \node[blue] at (1,1) {\small $q_1$};
+  \node[blue, right] at (2,1) {\small $h_1$};
+  \node[red, left] at (-2,1) {\small $\nu h_1$};
+\end{tikzpicture}
+\hspace{1.2cm}
+\begin{tikzpicture}[scale=0.62, x={(1cm,0cm)}, y={(0cm,1cm)}, z={(0.45cm,0.35cm)}]
+  % hidden edges
+  \draw[gray!50, dashed] (-2,-2,2) -- (2,-2,2) (-2,-2,2) -- (-2,2,2) (-2,-2,2) -- (-2,-2,-2);
+  \draw[black, line width=1.6pt, dashed] (0,-2,2) -- (0,2,2) (0,-2,-2) -- (0,-2,2);
+  % hemisphere x_0 >= 0: right face, front and top halves
+  \fill[blue!25, opacity=0.8] (2,-2,-2) -- (2,2,-2) -- (2,2,2) -- (2,-2,2) -- cycle;
+  \fill[blue!12, opacity=0.8] (0,-2,-2) -- (2,-2,-2) -- (2,2,-2) -- (0,2,-2) -- cycle;
+  \fill[blue!18, opacity=0.8] (0,2,-2) -- (2,2,-2) -- (2,2,2) -- (0,2,2) -- cycle;
+  % other hemisphere, front and top halves
+  \fill[red!10, opacity=0.8] (-2,-2,-2) -- (0,-2,-2) -- (0,2,-2) -- (-2,2,-2) -- cycle;
+  \fill[red!16, opacity=0.8] (-2,2,-2) -- (0,2,-2) -- (0,2,2) -- (-2,2,2) -- cycle;
+  % visible edges of the cube
+  \draw[gray] (-2,-2,-2) -- (2,-2,-2) -- (2,2,-2) -- (-2,2,-2) -- cycle;
+  \draw[gray] (2,-2,-2) -- (2,-2,2) -- (2,2,2) -- (2,2,-2);
+  \draw[gray] (-2,2,-2) -- (-2,2,2) -- (2,2,2);
+  % equator x_0 = 0, visible part
+  \draw[black, line width=1.6pt] (0,-2,-2) -- (0,2,-2) -- (0,2,2);
+  \node[blue] at (2.6,0.3,0) {\small $h_2$};
+  \node[red] at (-2.7,0.3,0) {\small $\nu h_2$};
+  \node[below] at (0,-2,-2) {\small $h_1 + \nu h_1$};
+\end{tikzpicture}
+\caption{The hemispheres for $p = 2$ and $n = 2$, where $R$ is the segment
+$[-2, 2]$ with the path $0$ on the positive side, and a cell with $N$
+factors is a cube of $R^N$. Left, in $R^2$: $q_1$ (shaded) is the half of
+the square $[-2, 2]^2$ where the first coordinate is on the path $0$, and
+$h_1$ (blue) is the part of its boundary in $K$; $h_1$ and $\nu h_1$ (red)
+have the same boundary $h_0 + \nu h_0$, the cells $((2, 0))$ and
+$((2, 1))$, drawn at the points where the omitted first coordinate is at
+the centre. Right, in $R^3$: the chain $h_2$ is the half $x_0 \ge 0$ of the
+boundary of the cube $[-2, 2]^3$, and $h_2$ and $\nu h_2$ have the same
+boundary $h_1 + \nu h_1$, the equator $x_0 = 0$. For $p > 2$, the cubes
+are spanned by $p$ paths instead of $2$, and the sums over the orbits and
+the differences alternate.}
+\label{fig:hemi}
+\end{figure}
 
-\emph{Hemispheres.} Let $H_0$ be the chain made of the sequence $(0)$, and
-$H_{d+1} = 0 * A_d^* H_d$, where $0 * {}$ puts $0$ in front of the
-sequences. Then $\partial H_{d+1} = A_d^* H_d$. The chains $h_d$ of $K$
-image of $H_d$ by $l \mapsto O_l$ thus satisfy the relations
-$\partial h_{2j} = (\nu - \mathrm{id}) h_{2j-1}$ and
-$\partial h_{2j+1} = \sum_{r \in \Zp} \nu^r h_{2j}$, where $\nu$ is the
-action of $1$, as the chains $h_d$ of~\cite[Proof of Theorem~3.3,
-(i)]{Meu14}. Let $\mathrm{ev}_d u = \langle \Phi_d u, h_d \rangle$. The
-previous relations give $\mathrm{ev}_{d+1} \delta u = \mathrm{ev}_d A_d u$
-for $d < M$.
+\begin{lemma}[Hemispheres]\label{lem:hemi}
+For $d \ge 0$:
+\begin{itemize}
+\item[(a)] $\partial h_{d+1} = \sigma_d h_d$;
+\item[(b)] $\sigma_d \, \partial q_d = \sigma_d h_d$ and
+$h_{d+1} = v \, (\sigma_d q_d) - E \, (\sigma_d h_d)$;
+\item[(c)] $h_d$ is a chain of $K$ of dimension $d$ whose cells have $d+1$
+factors.
+\end{itemize}
+\end{lemma}
+\lean{(a) \texttt{bd\_hemi}; (b) \texttt{sig\_bd\_q}, \texttt{hemi\_succ}; (c) \texttt{mem\_support\_hemi}}
 
-\emph{The chain of primitives.} By induction on $d \le M$, there is a
-normalized cochain $w_d$ of dimension $d$ such that $\delta A_d w_d = 0$
-and $\mathrm{ev}_d A_d w_d = 1$. For $d = 0$, take $w_0 = P_0 1$, so that
-$A_0 w_0 = 1$ and $\mathrm{ev}_0 1 = 1$. For $d < M$, the cochain
-$u = \delta w_d$ satisfies $A_{d+2} u = \delta A_d w_d = 0$, so
-$w_{d+1} = P_{d+1} u$ satisfies $A_{d+1} w_{d+1} = \delta w_d$,
-hence $\delta A_{d+1} w_{d+1} = 0$ and
-$\mathrm{ev}_{d+1} A_{d+1} w_{d+1} = \mathrm{ev}_{d+1} \delta w_d =
-\mathrm{ev}_d A_d w_d = 1$. For $d = M$, the cells in the support of $h_M$
-have $M+1$ factors, so $\rho < M$ on them, and $\Phi_M A_M w_M$ vanishes on
-them since $A_M w_M$ is normalized. Hence $\mathrm{ev}_M A_M w_M = 0 \neq
-1$, a contradiction. \qed
+\begin{proof}
+By Lemma~\ref{lem:cells}(b) and~(c), $\sigma_d \sigma_{d-1} q_{d-1} = 0$:
+for $d \ge 1$, as $\sigma_d \sigma_{d-1} = 0$, and for $d = 0$, as
+$\sigma_0 1 = 0$. Hence, applying $\sigma_d$ to the definition of $h_d$,
+\[ \sigma_d h_d = \sigma_d \, \partial q_d , \]
+the first part of~(b): the faces through the centre disappear.
+(a) As $\partial \partial = 0$ and $\sigma_d$ commutes with $\partial$,
+$\partial h_{d+1} = \partial \partial q_{d+1} + \partial \sigma_d q_d =
+\sigma_d \, \partial q_d = \sigma_d h_d$.
+(b) By the product rule, as $E$ has dimension $1$ and $\partial E = v - 1$,
+\[ \partial q_{d+1} = (v - 1) \, \sigma_d q_d - E \, \sigma_d \,
+   \partial q_d = v \, \sigma_d q_d - \sigma_d q_d - E \, \sigma_d h_d , \]
+and $h_{d+1} = \partial q_{d+1} + \sigma_d q_d$.
+(c) By induction on $d$, from $h_0 = v$ and~(b): the cells of $q_d$ are
+products of $d+1$ edges, $v$ is a vertex at the end of a path, and the
+cells of $h_d$ have $d$ edges and $d+1$ factors, one of them a vertex at
+the end of a path, by Lemma~\ref{lem:cells}(d).
+\end{proof}
+
+No induction is needed for~(a): it only uses $\partial \partial = 0$ and
+$\sigma_d \sigma_{d-1} = 0$. The induction in~(c) is only needed to see
+that $h_d$ lies in $K$, that is, that the faces through the centre are
+exactly $-\sigma_{d-1} q_{d-1}$.
+
+The chains $q_d$ and $h_d$ are sums of cubes and of faces of cubes, as
+follows. Let
+$E_r = \nu^r E$ be the path $r$ and $v_r = \nu^r v$ its end. For paths
+$r_0, \dots, r_d$, the product
+\[ C(r_0, \dots, r_d) = E_{r_0} E_{r_1} \cdots E_{r_d}
+   = \sum_{0 \le k_0, \dots, k_d < n} e_{k_0, r_0} \, e_{k_1, r_1} \cdots
+   e_{k_d, r_d} \]
+is the \emph{cube} spanned by these paths: a point of it has one coordinate
+in each of the paths $r_0, \dots, r_d$, the cube has dimension $d+1$ and
+side $n$, it is cut into $n^{d+1}$ cells, and its corner where all the
+coordinates are at the centre is the empty cell. Its \emph{outer faces} are
+the $d+1$ faces where one coordinate is at the end of its path,
+\[ F(r_0, \dots, r_d) = \sum_{i=0}^{d} (-1)^i \, E_{r_0} \cdots E_{r_{i-1}}
+   \, v_{r_i} \, E_{r_{i+1}} \cdots E_{r_d} , \]
+a chain of $K$ of dimension $d$; the other faces of the cube, where one
+coordinate is at the centre, are cubes spanned by $d$ of the paths. Three
+rules follow from these formulas:
+\[ \nu \, C(r_0, \dots, r_d) = C(r_0 + 1, \dots, r_d + 1), \qquad
+   E \, C(l) = C(0, l), \qquad v \, C(l) - E \, F(l) = F(0, l) , \]
+where $(0, l)$ is the sequence $l$ of paths with the path $0$ in front, and
+the first rule also holds for $F$. So, by induction and by
+Lemma~\ref{lem:hemi}(b), $q_d$ is a sum of
+cubes with signs, and $h_d$ is the sum of the outer faces of
+the same cubes with the same signs: $q_0 = C(0)$ and $h_0 = F(0)$,
+the map $\sigma_d$ replaces each cube by the $p$ cubes of its orbit if $d$
+is even, and by its image by $\nu$ minus itself if $d$ is odd, and then the
+path $0$ is put in front. The first chains are
+\begin{align*}
+q_1 &= \sum_{r \in \Zp} C(0, r), &
+h_1 &= \sum_{r \in \Zp} F(0, r) = \sum_{r \in \Zp} (v E_r - E v_r), \\
+q_2 &= \sum_{r \in \Zp} \big( C(0, 1, r+1) - C(0, 0, r) \big), &
+h_2 &= \sum_{r \in \Zp} \big( F(0, 1, r+1) - F(0, 0, r) \big) .
+\end{align*}
+Thus $q_1$ is made of the squares spanned by the path $0$ and each path
+$r$, and $h_1$ of the two sides of each square far from the centre; the
+boundary of $h_1$ is $\sum_r (v_r - v) = \sum_r v_r$, the sum of the ends
+of all the paths. The two sides through the centre of the square $E E_r$
+are $E_r$ and $E$, with opposite signs, as
+$\partial (E E_r) = (v E_r - E v_r) - E_r + E$; summed over $r$, they give
+$-\sum_r E_r = -\sigma_0 q_0$ and $p \, E = 0$, as in the definition of
+$h_1$.
+
+The two kinds of maps $\sigma_d$ must alternate because a boundary has no
+boundary: as $\partial h_{d+1} = \sigma_d h_d$ and $\partial h_d =
+\sigma_{d-1} h_{d-1}$, we need $\sigma_d \sigma_{d-1} h_{d-1} = 0$, and the
+sum over the orbit and the difference compose to $0$ in both orders.
+For $p = 2$, $\sigma_d = \mathrm{id} + \nu$ for all $d$: the chains
+$h_{d+1}$ and $\nu h_{d+1}$ have the same boundary $h_d + \nu h_d$, as two
+hemispheres of a sphere whose equator is the sphere of the previous
+dimension. See Figure~\ref{fig:hemi}. These are the relations of the chains $h_d$
+of~\cite[Proof of Theorem~3.3, (i)]{Meu14}.
+
+\paragraph{Chains on sequences.}
+A sequence $s = (x_0, \dots, x_d)$ of elements of $\Zp$ has dimension $d$;
+think of it as a simplex with vertices labelled $x_0, \dots, x_d$. The
+chains on sequences are the formal linear combinations of sequences, with
+coefficients in $\Zp$. The boundary of a sequence of dimension $d \ge 1$
+is $\partial (x_0, \dots, x_d) = \sum_i (-1)^i (x_0, \dots, \widehat{x_i},
+\dots, x_d)$, where $\widehat{x_i}$ means that $x_i$ is omitted, and
+$\partial (x_0) = 0$. Again $\partial \partial = 0$, since each sequence
+obtained by removing two elements appears twice with opposite signs, and
+$\varepsilon(\partial t) = 0$ for a chain $t$ of dimension $1$,
+$\varepsilon$ being the sum of the coefficients of a chain of dimension
+$0$. For $x \in \Zp$ and a chain $t$, the \emph{cone} $x * t$ is obtained by
+putting $x$ in front of the sequences of $t$. Removing the first element
+gives $t$, and removing another one gives the cone over the boundary with
+the opposite sign:
+\begin{equation}\label{eq:cone}
+\partial (x * t) = t - x * \partial t \ \text{ if $\dim t \ge 1$}, \qquad
+\partial (x * t) = t - \varepsilon(t) \, (x) \ \text{ if $\dim t = 0$}.
+\end{equation}
+The action is $\nu (x_0, \dots, x_d) = (x_0 + 1, \dots, x_d + 1)$, and
+$\sigma_d$ is defined from $\nu$ as on cells; $\nu$ and $\sigma_d$ commute
+with $\partial$, $\sigma_d \sigma_{d+1} = 0$, and
+$\varepsilon(\nu t - t) = 0$. A sequence is \emph{degenerate} if two of its
+consecutive elements are equal, and a chain is degenerate if all its
+sequences are. Write $t \equiv t'$ if $t - t'$ is degenerate. A degenerate
+chain of dimension $0$ is zero.
+
+\begin{lemma}[Degenerate chains]\label{lem:deg}
+If $t$ is degenerate, so are $\partial t$, $\nu t$, $\sigma_d t$ and
+$x * t$.
+\end{lemma}
+\lean{\texttt{DegC.bdSL}, \texttt{DegC.cone} (the other cases are not needed)}
+
+\begin{proof}
+If $x_i = x_{i+1}$ in $s$, the two terms of $\partial s$ omitting $x_i$ and
+$x_{i+1}$ cancel, and the other terms keep two equal consecutive elements.
+The other cases are clear.
+\end{proof}
+
+The next lemma is a converse of $\sigma_d \sigma_{d+1} = 0$: up to
+degenerate chains, a chain whose difference is zero is a sum over orbits,
+and a chain whose sum over the orbit is zero is a difference.
+
+\begin{lemma}[Exactness]\label{lem:exact}
+Let $t$ be a chain on sequences and $d \ge 0$. If $\sigma_d t \equiv 0$,
+then $t \equiv \sigma_{d+1} t'$ for some chain $t'$ of the same dimension.
+\end{lemma}
+\lean{\texttt{exactness}}
+
+\begin{proof}
+Removing the degenerate sequences of $t$ changes neither the assumption nor
+the conclusion, by Lemma~\ref{lem:deg}. Then $\sigma_d t$ has no degenerate
+sequence, so $\sigma_d t = 0$. The orbit of a sequence $s$ consists of the
+$p$ distinct sequences $\nu^k s$, $k \in \Zp$, and $\sigma_d$ and
+$\sigma_{d+1}$ act on each orbit separately, so we may assume that
+$t = \sum_{k \in \Zp} a_k \, \nu^k s$.
+If $d$ is odd, $0 = \nu t - t = \sum_k (a_{k-1} - a_k) \, \nu^k s$, so all
+the $a_k$ are equal to some $a$, and $t$ is the sum over the orbit of
+$a \, s$. If $d$ is even, $0 = \sigma_d t = (\sum_k a_k) \sum_k \nu^k s$, so
+$\sum_k a_k = 0$. Let $b_k = -\sum_{1 \le j \le k} a_j$ for $0 \le k < p$, so that
+$b_0 = 0$, the sum being empty, and let
+$t' = \sum_k b_k \, \nu^k s$. Then $\nu t' - t' = \sum_k (b_{k-1} - b_k) \,
+\nu^k s$, where $b_{-1}$ stands for $b_{p-1}$, and this is $t$: indeed $b_{k-1} - b_k = a_k$ for $1 \le k < p$, and
+$b_{p-1} - b_0 = -(a_1 + \dots + a_{p-1}) = a_0$, since the sum of the
+$a_k$ is $0$.
+\end{proof}
+
+\paragraph{From cells to sequences of labels.}
+Recall that the labelled cells are the cells of $K$ with at most $M+1$
+factors, those on which $m$ and $\rho$ are defined, and that the facets of
+a labelled cell are labelled. For a labelled cell $c$, define a chain
+$\Lambda(c)$ on sequences, of the dimension of $c$, by induction on this
+dimension:
+\[ \Lambda(c) = (m(c)) \ \text{ if $\dim c = 0$}, \qquad
+   \Lambda(c) = m(c) * \Lambda(\partial c) \ \text{ if $\dim c \ge 1$}, \]
+where $\Lambda$ is extended linearly to the chains of labelled cells. This
+is well defined: $\partial c$ is a combination of facets of $c$, which are
+labelled and have dimension $\dim c - 1$, so $\Lambda(\partial c)$ is
+already defined, and $m(c)$ is defined as $c$ is labelled. So $\Lambda(c)$ is a signed sum of sequences
+$(m(c), m(c'), m(c''), \dots)$ where $c'$ is a facet of $c$, $c''$ a facet
+of $c'$, and so on down to dimension $0$. Geometrically, the cell $c$ is cut
+into simplices, each joining $c$ to a facet, to a facet of this facet,
+etc., and $\Lambda$ records the labels $m$ of the vertices of these
+simplices.
+
+\begin{lemma}[Sequences of labels]\label{lem:lambda}
+Let $h$ be a chain of labelled cells.
+\begin{itemize}
+\item[(a)] $\partial \Lambda(h) = \Lambda(\partial h)$ if $\dim h \ge 1$,
+and $\varepsilon(\Lambda(h)) = \varepsilon(h)$ if $\dim h = 0$.
+\item[(b)] $\Lambda(\nu h) = \nu \Lambda(h)$, hence
+$\Lambda(\sigma_d h) = \sigma_d \Lambda(h)$.
+\item[(c)] If $c$ is a labelled cell with $\rho(c) < \dim c$, then
+$\Lambda(c)$ is degenerate.
+\end{itemize}
+\end{lemma}
+\lean{(a) \texttt{bd\_lam}, \texttt{eps\_lamL}; (b) \texttt{lam\_shift}; (c) \texttt{degC\_lam}}
+
+\begin{proof}
+(a) It suffices to consider a cell $c$. The case of dimension $0$ is the
+definition. If $\dim c = 1$, by~\eqref{eq:cone},
+$\partial \Lambda(c) = \Lambda(\partial c) - \varepsilon(\Lambda(\partial
+c)) \, (m(c))$, and $\varepsilon(\Lambda(\partial c)) = \varepsilon(\partial
+c) = 0$. If $\dim c \ge 2$, by~\eqref{eq:cone} and by induction,
+$\partial \Lambda(c) = \Lambda(\partial c) - m(c) * \partial
+\Lambda(\partial c) = \Lambda(\partial c) - m(c) * \Lambda(\partial
+\partial c) = \Lambda(\partial c)$.
+(b) By induction on the dimension, since $m(\nu c) = m(c) + 1$,
+$\partial \nu c = \nu \partial c$ and $\nu (x * t) = (x + 1) * \nu t$.
+(c) By induction on $\dim c$; there is nothing to prove in dimension $0$.
+All the sequences of $\Lambda(f)$ start with $m(f)$, for every labelled
+cell $f$. Let $f$ be a facet of $c$. By~\eqref{eq:hyp}, either
+$m(f) = m(c)$, and the sequences of $m(c) * \Lambda(f)$ start with two
+equal elements; or $\rho(f) < \rho(c)$, hence $\rho(f) < \dim c - 1 =
+\dim f$, and $\Lambda(f)$ is degenerate by induction, as is
+$m(c) * \Lambda(f)$. So $\Lambda(c) = m(c) * \Lambda(\partial c)$ is
+degenerate.
+\end{proof}
+
+\paragraph{Conclusion.}
+For $d \le M$, the cells of $h_d$ have $d + 1 \le M + 1$ factors and are
+in $K$ by Lemma~\ref{lem:hemi}(c), so they are labelled; let
+$g_d = \Lambda(h_d)$, a chain of dimension $d$ on sequences. Then
+\begin{equation}\label{eq:g}
+\varepsilon(g_0) = 1, \qquad \partial g_{d+1} = \sigma_d g_d \ \text{ for
+   $d < M$}, \qquad g_M \equiv 0 .
+\end{equation}
+First, $g_0 = \Lambda(v) = (m(v))$, as $h_0 = v$. Second, for $d < M$, by
+Lemma~\ref{lem:lambda}(a), as $h_{d+1}$ has dimension $d + 1 \ge 1$, then
+Lemma~\ref{lem:hemi}(a), then Lemma~\ref{lem:lambda}(b),
+\[ \partial g_{d+1} = \partial \Lambda(h_{d+1}) = \Lambda(\partial h_{d+1})
+   = \Lambda(\sigma_d h_d) = \sigma_d \Lambda(h_d) = \sigma_d g_d . \]
+Third, the cells $c$ of $h_M$ have dimension $M$ and $\rho(c) < M$, so
+$\Lambda(c)$ is degenerate by Lemma~\ref{lem:lambda}(c).
+
+We show, by induction from $d = M$ down to $d = 0$, that
+there are chains $y$ and $z$ on sequences, of dimensions $d$ and $d+1$,
+such that
+\[ g_d \equiv \sigma_{d+1} y + \partial z . \]
+For $d = M$, take $y = z = 0$. Suppose that $g_{d+1} \equiv \sigma_{d+2} y
++ \partial z$ with $y$ of dimension $d + 1$. Taking the boundary, which
+preserves $\equiv$ by Lemma~\ref{lem:deg}, and using~\eqref{eq:g}, then
+$\sigma_{d+2} = \sigma_d$, which commutes with $\partial$, and
+$\partial \partial = 0$,
+\[ \sigma_d g_d = \partial g_{d+1} \equiv \partial \sigma_{d+2} y +
+   \partial \partial z = \sigma_d \partial y , \]
+that is, $\sigma_d (g_d - \partial y) \equiv 0$. By
+Lemma~\ref{lem:exact}, $g_d - \partial y \equiv \sigma_{d+1} y'$ for some
+chain $y'$ of dimension $d$, which is the claim for $d$. For $d = 0$, as
+there is no degenerate chain in dimension $0$ and $\sigma_1 = \nu -
+\mathrm{id}$, we get $g_0 = \nu y - y + \partial z$, hence
+$\varepsilon(g_0) = 0$, as $\varepsilon(\nu y) = \varepsilon(y)$ and
+$\varepsilon(\partial z) = 0$ for $z$ of dimension $1$, a contradiction with $\varepsilon(g_0) = 1$. \qed
 % lax end
 
 \begin{remark}
-The proof follows the structure of the proof of~\cite[Theorem~3.3]{Meu14}.
-The chain map $\Phi_d$ replaces the composition of the chain map of the
-simplotopal map, the barycentric subdivision and the map to the join of
-copies of $\Zp$, and the cochains $A_d w_d$ replace the cochains
-of~\cite{HSSZ09} or~\cite{Meu06}. The chains $h_d$ form a generalized sphere
-in the sense of~\cite[Definition~5.1]{HSSZ09}, up to the exchange of the
-roles of the difference and the norm.
+The proof follows the structure of the proof of~\cite[Theorem~3.3]{Meu14},
+which uses three objects: (i) chains $h_d$ of Meunier's complex, (ii) an
+equivariant chain map from the chains of this complex to those of the join
+of copies of $\Zp$, the composition of the chain map induced by the
+simplotopal map, of the barycentric subdivision and of a simplicial map to
+the join, and (iii) cochains on the join, taken from~\cite{HSSZ09}
+or~\cite{Meu06}, whose values on the images of the chains $h_d$ are
+computed by induction on $d$. Here, (i) the chains $q_d$ and $h_d$ are
+those of~\cite[Proof of Theorem~3.3, (i)]{Meu14}, written there
+$P_1 \otimes \tilde h_d$ and $\partial (P_1 \otimes \tilde h_d) + \tilde
+h_d$ with $\tilde h_d = \sigma_{d-1} q_{d-1}$, except that the factors at
+the centre are omitted; (ii) the map $\Lambda$, to the chains on sequences
+of elements of $\Zp$ instead of the join, replaces the chain map, and the
+labels $\rho$ enter only through Lemma~\ref{lem:lambda}(c); and (iii)
+Lemma~\ref{lem:exact} with the induction from dimension $M$ down to
+dimension $0$ replaces the cochains. The chains $h_d$ form a generalized
+sphere in the sense of~\cite[Definition~5.1]{HSSZ09}, up to the exchange
+of the roles of the difference and the norm.
 \end{remark}
 
 \section{Splitting necklaces}\label{sec:necklace}
@@ -374,21 +668,41 @@ Let $p$ be a prime number, and consider a necklace of $n \ge 1$ beads in
 which the number of beads of each type is $p C_i$ for the type $i$. Let
 $t'$ be the number of types that occur and $M = t'(p-1)$.
 
-\emph{Owners.} A cell $c$ of $K$ gives each bead $b$ a set of
-\emph{owners}: read the factors of $c$ in order until the first factor
-$(k, r)$ or $[k, r]$ with $b < k$, the first cut that is after the bead $b$
-whatever the positions of the edges; this factor gives the owner $r$, and
-so does each edge $[b, r]$ read before it, a cut that can be before or
-after the bead $b$. Since $c$ has a factor $(n, r)$, each bead has an owner. A
-\emph{choice} for $c$ gives each bead one of its owners; every choice is
-realized by a vertex of $c$, that is, a sequence of at most as many cuts as
-$c$ has factors, one of them at the position $n$. As in~\cite[Section~3.2]{Meu14},
-a vertex $((k_1, r_1), \dots, (k_N, r_N))$ gives the bead $b$ to the thief
-$r_j$ of the first cut with $b < k_j$. The owners of a bead for a facet of
-$c$ are owners for $c$, and $\sum_b (|\mathrm{owners}(b)| - 1)$ is at most
-the number of factors of $c$ minus one. Figure~\ref{fig:owners} shows
-the owners and a choice for the cell of Figure~\ref{fig:star}, and for a
-cell in which the positions of the factors decrease.
+\emph{Choices and owners.} A division with at most $M$ cuts is encoded
+by a cell of $K$ made of at most $M+1$ vertices
+$(k_1, r_1), \dots, (k_j, r_j)$ with $k_1 \le \dots \le k_j = n$: the thief
+$r_i$ receives the beads $b$ with $k_{i-1} \le b < k_i$, where $k_0 = 0$.
+More generally, as in~\cite[Section~3.2]{Meu14}, a cell
+$v = ((k_1, r_1), \dots, (k_j, r_j))$ of $K$ made of vertices, in any
+order, gives the bead $b$ to the thief $r_i$ of the first factor with
+$b < k_i$, which exists since $v$ has a factor $(n, r)$. The thief changes
+only between the beads $k_i - 1$ and $k_i$ for some $k_i < n$, so this
+division has at most $j - 1$ cuts. An edge $[k, r]$ of a cell is a cut with
+the thief $r$ at the position $k$ or $k + 1$, that is, before or after the
+bead $k$. A \emph{choice} for a cell $c$ of $K$ is a face of $c$ made of
+vertices, obtained by replacing each edge of $c$ with one of its ends (an
+edge $[0, r]$ is removed if its end at the centre is taken). It is a cell
+of $K$ with at most as many factors as $c$. The \emph{owners} of a bead $b$
+for $c$ are the thieves who receive $b$ in the divisions given by the
+choices for $c$. Since a face of a facet of $c$ is a face of $c$, the
+choices for a facet of $c$ are choices for $c$, and the owners for a facet
+are owners for $c$.
+
+The owners can be read on $c$. An edge $[k, r]$ is a cut after the beads
+$b < k$ and before the beads $b > k$, whichever end is taken. So read the
+factors of $c$ in order until the first factor $(k, r)$ or $[k, r]$ with
+$b < k$, the first cut that is after the bead $b$ in every choice; this
+factor gives the owner $r$, and so does each edge $[b, r]$ read before it,
+a cut that can be before or after the bead $b$. The end taken for an edge
+$[k, r]$ only matters for the bead $k$, so the ends can be taken
+independently for the different beads: every map giving each bead one of
+its owners is the division given by some choice for $c$. Moreover,
+$|\mathrm{owners}(b)| - 1$ is at most the number of edges $[b, r]$ of $c$,
+and $c$ has a factor $(n, r)$ that is not an edge, so
+$\sum_b (|\mathrm{owners}(b)| - 1)$ is at most the number of factors of
+$c$ minus one. Figure~\ref{fig:owners} shows the owners and a choice for
+the cell of Figure~\ref{fig:star}, and for a cell in which the positions of
+the factors decrease.
 
 \begin{figure}[ht]
 \centering
@@ -446,37 +760,39 @@ edges $[1, 1]$ and $[2, 2]$ are cuts that move across the beads $1$ and
 $2$: the bead $1$ goes to the thief $1$ of the first cut if this cut is
 after it, and to the thief $2$ of the second cut otherwise; the bead $2$
 goes to the thief $2$, or to the thief $0$ of the cut $(4, 0)$ at the end of
-the necklace. Below, the vertex $c'$ of $c$ realizes one of the four
-choices for $c$; each bead shows its thief. Right: the cell $d$ has the
-same factors in another order, and the positions decrease from its second
-factor to its third: the factor $[1, 1]$ comes after the cut $(4, 0)$ at
-the end of the necklace and gives no owner. Below, the vertex $d'$ of $d$ realizes one of its two choices.}
+the necklace. Below, the division given by the choice $c'$ for $c$, one of
+the four divisions given by the four choices for $c$; each bead shows its
+thief. Right: the cell $d$ has the same factors in another order, and the
+positions decrease from its second factor to its third: the factor
+$[1, 1]$ comes after the cut $(4, 0)$ at the end of the necklace and gives
+no owner. Below, the division given by the choice $d'$ for $d$; the four
+choices for $d$ give only two divisions.}
 \label{fig:owners}
 \end{figure}
 
 \emph{Winners and labels.} For a choice and a type $i$, the \emph{winner}
-is the thief who receives the most beads of type $i$, ties being broken by
-the first such bead. Let $W_i(c)$ be the set of the winners of type $i$
+is the thief who receives the most beads of type $i$ in the division given
+by the choice, ties being broken by the first such bead. Let $W_i(c)$ be the set of the winners of type $i$
 for the choices for $c$. The action of $a \in \Zp$ on the cells
 (Section~\ref{sec:complex}) renames each thief $r$ as $r + a$ in the owners,
 the choices and the winners, so that
 $W_i(a \cdot c) = \{x + a : x \in W_i(c)\}$; and the sets for a facet are
-contained in the sets for $c$, since the owners for a facet are owners for
-$c$. Suppose that no cell
+contained in the sets for $c$, since the choices for a facet are choices
+for $c$. Suppose that no cell
 of $K$ with at most $M+1$ factors has $W_i(c) = \Zp$ for all the types $i$
 that occur. Label such a cell with
 \[ m(c) = \frac{1}{|W_i(c)|} \sum_{x \in W_i(c)} x \quad \text{and} \quad
    \rho(c) = \sum_j (|W_j(c)| - 1), \]
 where $i$ is the first type with $W_i(c) \neq \Zp$ and the sum is over the
 types $j$ that occur; the division
-by $|W_i(c)| < p$ uses that $p$ is prime and makes $m$ equivariant. Then
-$\rho(c) < M$, and for a facet $f$ of $c$, either the sets $W_j$ are the
+by $|W_i(c)| < p$ uses that $p$ is prime and makes $m$ equivariant. Moreover, as $|W_j(c)|\le p$, we get
+$\rho(c) < t'(p-1) = M$, and for a facet $f$ of $c$, either the sets $W_j$ are the
 same and $m(f) = m(c)$, or one is smaller and $\rho(f) < \rho(c)$. This
 contradicts Theorem~\ref{thm:tucker}.
 
 \emph{Counting.} So some cell $c$ of $K$ with at most $M+1$ factors has
 $W_i(c) = \Zp$ for all the types $i$ that occur. Fix such a type $i$, let
-$\mu(r)$ be the number of beads of type $i$ that $r$ may own, and let
+$\mu(r)$ be the number of beads of type $i$ of which $r$ is an owner, and let
 $\sigma_i = \sum (|\mathrm{owners}(b)| - 1)$ over the beads $b$ of type
 $i$. In $\sum_r \mu(r)$, each bead $b$ of type $i$ is counted
 $|\mathrm{owners}(b)|$ times, once for each of its owners, and $\sigma_i$ is
@@ -487,23 +803,22 @@ $\mu(r) \ge C_i$. If $\mu(r) = C_i$, all the thieves receive exactly $C_i$
 beads of type $i$ in that choice, since none receives more than the winner
 $r$ and they share $p C_i$ beads; then all the thieves tie, and $r$ wins
 because it receives the first bead $b_0$ of type $i$. This happens for at
-most one thief: if $\mu(r) = \mu(r') = C_i$, then $r$ may own $b_0$, and in
+most one thief: if $\mu(r) = \mu(r') = C_i$, then $r$ is an owner of $b_0$, and in
 the winning choice of $r'$, where $r'$ receives $b_0$, the thief $r$
-receives $C_i = \mu(r)$ beads, that is, all the beads it may own,
-including $b_0$; so $r = r'$. Hence, among the $p$ numbers $\mu(r)$, which
+receives $C_i = \mu(r)$ beads, that is, all the beads of type $i$ of which
+it is an owner, including $b_0$; so $r = r'$. Hence, among the $p$ numbers $\mu(r)$, which
 are all at least $C_i$, at least $p - 1$ are at least $C_i + 1$, so that
 $\sum_r \mu(r) \ge p C_i + (p - 1)$ and $\sigma_i \ge p-1$. Summing over the types,
 $\sum_i \sigma_i \le M = t'(p-1)$, so $\sigma_i = p-1$ for each type. Then
 some thief $r$ has $\mu(r) = C_i$, otherwise $\sum_r \mu(r) \ge p(C_i + 1)
-> pC_i + \sigma_i$, and its winning choice $a_i$ is fair for the type $i$. These choices,
-one for each type $i$ that occurs, combine into one choice $a$ that is fair
-for all the types: give each bead $b$ of type $i$ to the thief $a_i(b)$.
-Indeed, $a$ is a choice for $c$, since $a_i(b)$ is an owner of $b$, and
-whether a choice is fair for the type $i$ only depends on the thieves of
-the beads of type $i$, which are the same in $a$ and in $a_i$. The choice
-$a$ is realized by a vertex of
-$c$, which has at most $M+1$ cuts, one of them at the end of the necklace:
-the division has at most $M \le t(p-1)$ cuts.
+> pC_i + \sigma_i$, and the division $a_i$ given by its winning choice is
+fair for the type $i$. These divisions, one for each type $i$ that occurs,
+combine into one division $a$ that is fair for all the types: give each
+bead $b$ of type $i$ to the thief $a_i(b)$. Indeed, whether a division is
+fair for the type $i$ only depends on the thieves of the beads of type $i$,
+which are the same in $a$ and in $a_i$. Since $a_i(b)$ is an owner of $b$,
+the division $a$ is given by a choice for $c$, which has at most $M+1$
+factors: $a$ has at most $M \le t(p-1)$ cuts.
 
 This replaces the hypergraph argument of~\cite[Lemmas~3.2 and 3.4]{Meu14}.
 
@@ -528,14 +843,45 @@ $q = p q'$ with $p$ prime, and the prime case and the composition apply. \qed
 
 The Lean proofs are ports of the Rocq proofs of
 \url{https://github.com/graph-theory-AI/graph-conjectures-rocq}, which
-were derived from Meunier's proof~\cite{Meu14}. The concepts of this submission are the definitions of the necklaces and
-of the complex $K$, and the statements of Theorems~\ref{thm:necklace}
+were derived from Meunier's proof~\cite{Meu14}, except that the proof of
+Theorem~\ref{thm:tucker} uses chains instead of the cochains of the Rocq
+proof. The concepts of this submission are the definitions of the necklaces and
+of the star complex $K$, and the statements of Theorems~\ref{thm:necklace}
 and~\ref{thm:tucker}. The proof of Theorem~\ref{thm:necklace} assumes
 Theorem~\ref{thm:tucker}, which is proved separately; the prime case and the
 composition are auxiliary lemmas of that proof. In the formal statement of
 Theorem~\ref{thm:tucker}, the labels are defined on all the sequences of
 factors, but only their values on the cells of $K$ with at most $M+1$
-factors matter.
+factors matter. In the Lean proof of the prime case
+(\texttt{NecklacePrime.lean}), the owners are defined by the rule that
+reads them on the cell (\texttt{owners}), a choice is represented by the
+division that it gives, a map giving each bead one of its owners
+(\texttt{choice}), and the fact that every such map is given by a choice
+is \texttt{realize}, where a choice is a list of cuts, one for each factor
+of the cell, with a cut at the position $n$.
+
+\begin{remark}[Correspondence with the Lean proof]
+The Lean proof of Theorem~\ref{thm:tucker} follows the proof of
+Section~\ref{sec:tucker} step by step; the Lean names of each lemma are
+given after its statement. A chain is a finitely supported map to $\Zp$
+(\texttt{Cell p} $\to_0$ \texttt{ZMod p} on cells, \texttt{List (ZMod p)}
+$\to_0$ \texttt{ZMod p} on sequences). The files contain the following
+definitions.
+\begin{itemize}
+\item \texttt{Chains.lean}: the maps $\sigma_d$ (\texttt{sigma}), for both
+kinds of chains.
+\item \texttt{CellChains.lean}: the product on the left (\texttt{pre}), the
+boundary (\texttt{bd}, \texttt{bdL}), and the chains $q_d$ and $h_d$
+(\texttt{q}, \texttt{hemi}), with $h_0 = v$ in \texttt{hemi\_zero}.
+\item \texttt{SeqChains.lean}: the boundary (\texttt{bdS}, \texttt{bdSL}),
+the cones (\texttt{cone}) with the formula~\eqref{eq:cone}
+(\texttt{bdSL\_cone}, \texttt{bdSL\_cone\_zero}), $\varepsilon$
+(\texttt{eps}, restricted to the sequences of length $1$), and the
+degenerate chains (\texttt{DegC}).
+\item \texttt{ZpTucker.lean}: the map $\Lambda$ (\texttt{lam},
+\texttt{lamL}), and the conclusion (\texttt{zp\_tucker}).
+\end{itemize}
+\end{remark}
 
 \begin{thebibliography}{HSSZ09}
 

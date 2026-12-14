@@ -1,5 +1,6 @@
-import Lax131068Proofs.Cells
-import Lax131068Proofs.Cochains
+import Lax131068Proofs.CellChains
+import Lax131068Proofs.Chains
 import Lax131068Proofs.NecklacePrime
 import Lax131068Proofs.NecklaceSplitting
+import Lax131068Proofs.SeqChains
 import Lax131068Proofs.ZpTucker
