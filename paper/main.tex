@@ -15,6 +15,10 @@
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\leanurl}{https://github.com/lviennot/necklace-by-tucker/blob/afb23d1e2abb152fcbaa48356e25c221c96331fa/proofs/Lax131068Proofs}
+% a link to the declaration #3 at the line #2 of the Lean file #1
+\newcommand{\leanname}[3]{\href{\leanurl/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\leanfile}[1]{\href{\leanurl/#1.lean}{\texttt{#1.lean}}}
 % the Lean names of a lemma, after its statement
 \newcommand{\lean}[1]{\par{\raggedright\noindent\small Lean: #1.\par}}
 
@@ -312,7 +316,7 @@ every chain $h$ of dimension $1$;
 product, on either side, of a chain of $K$ and a chain.
 \end{itemize}
 \end{lemma}
-\lean{(a) \texttt{bdL\_bd}, \texttt{bdL\_bdL}, \texttt{sum\_bd}; (b) \texttt{bd\_shift}, \texttt{bdL\_act}, \texttt{act\_pre} (with $h$ a cell), \texttt{sigma\_comm}, \texttt{sigma\_succ\_sigma}; (c) \texttt{sigma\_fixed}; (d), stated for cells: \texttt{mem\_support\_bd}, \texttt{inK\_facet}, \texttt{inK\_append\_left}, \texttt{inK\_append\_right}}
+\lean{(a) \leanname{CellChains}{206}{bdL\_bd}, \leanname{CellChains}{216}{bdL\_bdL}, \leanname{CellChains}{221}{sum\_bd}; (b) \leanname{CellChains}{267}{bd\_shift}, \leanname{CellChains}{282}{bdL\_act}, \leanname{CellChains}{84}{act\_pre} (with $h$ a cell), \leanname{Chains}{97}{sigma\_comm}, \leanname{Chains}{87}{sigma\_succ\_sigma}; (c) \leanname{Chains}{108}{sigma\_fixed}; (d), stated for cells: \leanname{CellChains}{245}{mem\_support\_bd}, \leanname{CellChains}{314}{inK\_facet}, \leanname{CellChains}{324}{inK\_append\_left}, \leanname{CellChains}{335}{inK\_append\_right}}
 
 \begin{proof}
 (a) $\partial \partial$ vanishes on the cells with one factor, and if it
@@ -406,7 +410,7 @@ $h_{d+1} = v \, (\sigma_d q_d) - E \, (\sigma_d h_d)$;
 factors.
 \end{itemize}
 \end{lemma}
-\lean{(a) \texttt{bd\_hemi}; (b) \texttt{sig\_bd\_q}, \texttt{hemi\_succ}; (c) \texttt{mem\_support\_hemi}}
+\lean{(a) \leanname{CellChains}{411}{bd\_hemi}; (b) \leanname{CellChains}{401}{sig\_bd\_q}, \leanname{CellChains}{416}{hemi\_succ}; (c) \leanname{CellChains}{551}{mem\_support\_hemi}}
 
 \begin{proof}
 By Lemma~\ref{lem:cells}(b) and~(c), $\sigma_d \sigma_{d-1} q_{d-1} = 0$:
@@ -515,7 +519,7 @@ chain of dimension $0$ is zero.
 If $t$ is degenerate, so are $\partial t$, $\nu t$, $\sigma_d t$ and
 $x * t$.
 \end{lemma}
-\lean{\texttt{DegC.bdSL}, \texttt{DegC.cone} (the other cases are not needed)}
+\lean{\leanname{SeqChains}{383}{DegC.bdSL}, \leanname{SeqChains}{344}{DegC.cone} (the other cases are not needed)}
 
 \begin{proof}
 If $x_i = x_{i+1}$ in $s$, the two terms of $\partial s$ omitting $x_i$ and
@@ -531,7 +535,7 @@ and a chain whose sum over the orbit is zero is a difference.
 Let $t$ be a chain on sequences and $d \ge 0$. If $\sigma_d t \equiv 0$,
 then $t \equiv \sigma_{d+1} t'$ for some chain $t'$ of the same dimension.
 \end{lemma}
-\lean{\texttt{exactness}}
+\lean{\leanname{SeqChains}{419}{exactness}}
 
 \begin{proof}
 Removing the degenerate sequences of $t$ changes neither the assumption nor
@@ -580,7 +584,7 @@ $\Lambda(\sigma_d h) = \sigma_d \Lambda(h)$.
 $\Lambda(c)$ is degenerate.
 \end{itemize}
 \end{lemma}
-\lean{(a) \texttt{bd\_lam}, \texttt{eps\_lamL}; (b) \texttt{lam\_shift}; (c) \texttt{degC\_lam}}
+\lean{(a) \leanname{ZpTucker}{113}{bd\_lam}, \leanname{ZpTucker}{95}{eps\_lamL}; (b) \leanname{ZpTucker}{139}{lam\_shift}; (c) \leanname{ZpTucker}{151}{degC\_lam}}
 
 \begin{proof}
 (a) It suffices to consider a cell $c$. The case of dimension $0$ is the
@@ -853,11 +857,11 @@ composition are auxiliary lemmas of that proof. In the formal statement of
 Theorem~\ref{thm:tucker}, the labels are defined on all the sequences of
 factors, but only their values on the cells of $K$ with at most $M+1$
 factors matter. In the Lean proof of the prime case
-(\texttt{NecklacePrime.lean}), the owners are defined by the rule that
-reads them on the cell (\texttt{owners}), a choice is represented by the
+(\leanfile{NecklacePrime}), the owners are defined by the rule that
+reads them on the cell (\leanname{NecklacePrime}{64}{owners}), a choice is represented by the
 division that it gives, a map giving each bead one of its owners
-(\texttt{choice}), and the fact that every such map is given by a choice
-is \texttt{realize}, where a choice is a list of cuts, one for each factor
+(\leanname{NecklacePrime}{316}{choice}), and the fact that every such map is given by a choice
+is \leanname{NecklacePrime}{227}{realize}, where a choice is a list of cuts, one for each factor
 of the cell, with a cut at the position $n$.
 
 \begin{remark}[Correspondence with the Lean proof]
@@ -868,18 +872,18 @@ given after its statement. A chain is a finitely supported map to $\Zp$
 $\to_0$ \texttt{ZMod p} on sequences). The files contain the following
 definitions.
 \begin{itemize}
-\item \texttt{Chains.lean}: the maps $\sigma_d$ (\texttt{sigma}), for both
+\item \leanfile{Chains}: the maps $\sigma_d$ (\leanname{Chains}{41}{sigma}), for both
 kinds of chains.
-\item \texttt{CellChains.lean}: the product on the left (\texttt{pre}), the
-boundary (\texttt{bd}, \texttt{bdL}), and the chains $q_d$ and $h_d$
-(\texttt{q}, \texttt{hemi}), with $h_0 = v$ in \texttt{hemi\_zero}.
-\item \texttt{SeqChains.lean}: the boundary (\texttt{bdS}, \texttt{bdSL}),
-the cones (\texttt{cone}) with the formula~\eqref{eq:cone}
-(\texttt{bdSL\_cone}, \texttt{bdSL\_cone\_zero}), $\varepsilon$
-(\texttt{eps}, restricted to the sequences of length $1$), and the
-degenerate chains (\texttt{DegC}).
-\item \texttt{ZpTucker.lean}: the map $\Lambda$ (\texttt{lam},
-\texttt{lamL}), and the conclusion (\texttt{zp\_tucker}).
+\item \leanfile{CellChains}: the product on the left (\leanname{CellChains}{28}{pre}), the
+boundary (\leanname{CellChains}{33}{bd}, \leanname{CellChains}{41}{bdL}), and the chains $q_d$ and $h_d$
+(\leanname{CellChains}{358}{q}, \leanname{CellChains}{364}{hemi}), with $h_0 = v$ in \leanname{CellChains}{396}{hemi\_zero}.
+\item \leanfile{SeqChains}: the boundary (\leanname{SeqChains}{40}{bdS}, \leanname{SeqChains}{47}{bdSL}),
+the cones (\leanname{SeqChains}{35}{cone}) with the formula~\eqref{eq:cone}
+(\leanname{SeqChains}{157}{bdSL\_cone}, \leanname{SeqChains}{173}{bdSL\_cone\_zero}), $\varepsilon$
+(\leanname{SeqChains}{51}{eps}, restricted to the sequences of length $1$), and the
+degenerate chains (\leanname{SeqChains}{272}{DegC}).
+\item \leanfile{ZpTucker}: the map $\Lambda$ (\leanname{ZpTucker}{53}{lam},
+\leanname{ZpTucker}{58}{lamL}), and the conclusion (\leanname{ZpTucker}{194}{zp\_tucker}).
 \end{itemize}
 \end{remark}
 
